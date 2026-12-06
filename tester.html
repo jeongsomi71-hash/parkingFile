@@ -349,6 +349,46 @@
       gap: 5px;
       flex-shrink: 0;
     }
+
+    .guide-block {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .guide-section {
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .guide-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #F8FAFC;
+      margin-bottom: 9px;
+    }
+
+    .guide-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      color: #CBD5E1;
+      line-height: 1.55;
+    }
+
+    .guide-list li strong {
+      color: #38BDF8;
+      font-weight: 700;
+    }
+
+    .guide-sub {
+      font-size: 12px;
+      color: #94A3B8;
+    }
   </style>
 </head>
 
@@ -384,6 +424,38 @@
         🔒 <strong>익명 & 개인정보 보호</strong><br>
         • 입력한 이메일은 다른 사람에게 절대 보이지 않으며 운영자만 확인합니다.<br>
         • 테스터 초대 링크 등록 목적 외에는 사용되지 않으며 정식 출시 후 일괄 파기됩니다.
+      </div>
+    </div>
+
+    <!-- 1b. App Guide & Onboarding Notice Card -->
+    <div class="card">
+      <div class="guide-block">
+        <div class="guide-section">
+          <div class="guide-title">📌 이런 점이 편해요</div>
+          <ul class="guide-list">
+            <li>• <strong>자동 기록:</strong> 입차 알림 또는 차량 블루투스 연결이 끊어지면 알아서 켜지고, 공동현관 출입문 앞을 지나면 주차 층수·출입문(주출입구/안쪽문)·이동 걸음 수가 자동 저장됩니다.</li>
+            <li>• <strong>한눈에 확인:</strong> 바탕화면 위젯이나 앱 첫 화면에서 바로 내 차 위치를 확인할 수 있고, 돌아갈 때 도착한 문 기준 방향·거리 힌트와 사진 메모도 지원합니다.</li>
+            <li>• <strong>생활 편의:</strong> 오늘 날씨·만보기 적립·인근 최저가 주유소·차량 소모품 최저가 정보도 함께 볼 수 있어요. <span class="guide-sub">(안드로이드 전용)</span></li>
+          </ul>
+        </div>
+
+        <div class="guide-section">
+          <div class="guide-title">📲 참여 방법 (댓글에 메일 공개 없이 10초 신청)</div>
+          <ul class="guide-list">
+            <li>1. 아직 구글 플레이 정식 출시 전이라 비공개 테스트로 배포 중입니다.</li>
+            <li>2. 위 입력칸에 플레이스토어에 쓰시는 <strong>구글 이메일(Gmail)</strong>만 익명으로 남겨주세요. <span class="guide-sub">(다른 사람에게 보이지 않으며 운영자만 확인합니다)</span></li>
+            <li>3. 테스터 등록 후 구글 플레이 설치 초대 링크를 별도로 안내해 드리겠습니다.</li>
+          </ul>
+        </div>
+
+        <div class="guide-section">
+          <div class="guide-title">🚀 설치 후 초간단 사용법 (최초 1회 설정)</div>
+          <ul class="guide-list">
+            <li>1. 앱 실행 후 안내에 따라 <strong>위치·블루투스·알림 접근 등 권한 허용</strong></li>
+            <li>2. <strong>거주 아파트 단지 · 내 동 · 차량 번호 4자리(또는 차량 블루투스)</strong> 선택</li>
+            <li>3. 이후부터는 시동 끄고 출입문으로 걸어 나오시면 자동 기록됩니다! <span class="guide-sub">(신호 미등록 동/타 단지는 문 앞에서 3번만 수동 기록하면 다음부터 자동 학습됩니다)</span></li>
+          </ul>
+        </div>
       </div>
     </div>
 
