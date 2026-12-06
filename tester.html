@@ -576,9 +576,10 @@
 
           <div class="toolbar-group">
             <div class="toolbar-group-label">☑ 선택 · 등록 처리</div>
-            <div class="toolbar-row two-col">
+            <div class="toolbar-row">
               <button type="button" id="toggleSelectAllBtn" class="btn-sm" onclick="toggleSelectAll()">☑ 전체 선택</button>
-              <button type="button" id="markSelectedBtn" class="btn-sm green" onclick="markSelectedRegistered()">✓ 선택 등록 처리</button>
+              <button type="button" id="markSelectedBtn" class="btn-sm green" onclick="markSelectedStatus(true)">✓ 선택 등록 처리</button>
+              <button type="button" id="unmarkSelectedBtn" class="btn-sm" onclick="markSelectedStatus(false)">↩ 선택 미등록 처리</button>
             </div>
           </div>
 
@@ -730,6 +731,7 @@
       const selectedCount = selectedEmails.size;
       const toggleBtn = document.getElementById("toggleSelectAllBtn");
       const markBtn = document.getElementById("markSelectedBtn");
+      const unmarkBtn = document.getElementById("unmarkSelectedBtn");
       const delBtn = document.getElementById("deleteSelectedBtn");
       if (toggleBtn) {
         const allSelected = total > 0 && selectedCount === total;
@@ -738,6 +740,9 @@
       }
       if (markBtn) {
         markBtn.textContent = selectedCount > 0 ? `✓ 선택 등록 (${selectedCount})` : "✓ 선택 등록 처리";
+      }
+      if (unmarkBtn) {
+        unmarkBtn.textContent = selectedCount > 0 ? `↩ 선택 미등록 (${selectedCount})` : "↩ 선택 미등록 처리";
       }
       if (delBtn) {
         delBtn.textContent = selectedCount > 0 ? `🗑 선택 삭제 (${selectedCount})` : "🗑 선택 삭제";
@@ -899,30 +904,35 @@
       }
     }
 
-    async function markSelectedRegistered() {
+    async function markSelectedStatus(registeredFlag) {
       const key = sessionStorage.getItem(ADMIN_SESSION_KEY) || "";
       const targets = getScopedItems("selected").map((i) => i.email);
+      const actionLabel = registeredFlag ? "등록 완료 처리" : "미등록 처리";
       if (targets.length === 0) {
-        showAdminToast("먼저 체크박스로 등록 처리할 이메일을 선택해 주세요.", true);
+        showAdminToast(`먼저 체크박스로 ${actionLabel}할 이메일을 선택해 주세요.`, true);
         return;
       }
       try {
         const res = await fetch(`${WORKER_BASE}/api/tester/mark`, {
           method: "POST",
           headers: { "Content-Type": "application/json", "X-Admin-Key": key },
-          body: JSON.stringify({ emails: targets, registered: true })
+          body: JSON.stringify({ emails: targets, registered: registeredFlag })
         });
         const data = await res.json();
         if (res.ok && data.success) {
           cachedItems = Array.isArray(data.items) ? data.items : [];
           selectedEmails.clear();
           renderEmailList();
-          showAdminToast(`선택한 ${targets.length}명을 등록 완료 상태로 처리했습니다.`);
+          showAdminToast(
+            registeredFlag
+              ? `선택한 ${targets.length}명을 등록 완료 상태로 처리했습니다.`
+              : `선택한 ${targets.length}명을 미등록 상태로 되돌렸습니다.`
+          );
         } else {
-          showAdminToast("선택 등록 처리에 실패했습니다. 다시 시도해 주세요.", true);
+          showAdminToast(`선택 ${actionLabel}에 실패했습니다. 다시 시도해 주세요.`, true);
         }
       } catch {
-        showAdminToast("네트워크 오류로 선택 등록 처리를 완료하지 못했습니다.", true);
+        showAdminToast(`네트워크 오류로 선택 ${actionLabel}를 완료하지 못했습니다.`, true);
       }
     }
 
