@@ -149,6 +149,63 @@
       color: #64748B;
     }
 
+    .gmail-input-wrap {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      border-radius: 14px;
+      border: 1.5px solid var(--input-border);
+      background: var(--input-bg);
+      overflow: hidden;
+      transition: border-color 0.18s;
+    }
+
+    .gmail-input-wrap:focus-within {
+      border-color: var(--accent);
+    }
+
+    .gmail-local-input {
+      flex: 1;
+      min-width: 0;
+      padding: 15px 10px 15px 16px;
+      border: none;
+      background: transparent;
+      color: #FFF;
+      font-size: 15.5px;
+      outline: none;
+    }
+
+    .gmail-local-input::placeholder {
+      color: #64748B;
+    }
+
+    .gmail-domain-fixed {
+      flex-shrink: 0;
+      padding: 15px 16px 15px 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #38BDF8;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 1px solid rgba(148, 163, 184, 0.18);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .gmail-preview-hint {
+      font-size: 12px;
+      color: #94A3B8;
+      padding-left: 2px;
+      min-height: 17px;
+    }
+
+    .gmail-preview-hint strong {
+      color: #38BDF8;
+    }
+
+    .gmail-preview-hint.warn {
+      color: #FBBF24;
+    }
+
     .btn-primary {
       width: 100%;
       padding: 15px;
@@ -475,8 +532,14 @@
 
       <form id="applyForm" onsubmit="handleApplySubmit(event)">
         <div class="field-group">
-          <label class="field-label" for="emailInput">구글 플레이 이메일 주소</label>
-          <input type="email" id="emailInput" class="input-box" placeholder="example@gmail.com" autocomplete="email" autofocus required>
+          <label class="field-label" for="emailInput">구글 플레이 이메일 주소 (@gmail.com 고정)</label>
+          <div class="gmail-input-wrap">
+            <input type="text" id="emailInput" class="gmail-local-input" placeholder="구글 아이디 입력 (예: hong123)"
+              inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" autofocus required
+              oninput="handleEmailLocalInput(this)">
+            <span class="gmail-domain-fixed" aria-hidden="true">@gmail.com</span>
+          </div>
+          <div id="emailPreviewHint" class="gmail-preview-hint">아이디만 입력하시면 자동으로 @gmail.com이 붙어 접수됩니다.</div>
         </div>
 
         <button type="submit" id="applyBtn" class="btn-primary">익명으로 테스터 신청하기</button>
@@ -632,21 +695,65 @@
       }
     });
 
+    function sanitizeGmailLocalPart(rawValue) {
+      const noSpace = String(rawValue || "").replace(/\s+/g, "").toLowerCase();
+      const atIdx = noSpace.indexOf("@");
+      let nonGmailWarning = false;
+      let localPart = noSpace;
+      if (atIdx !== -1) {
+        const domainPart = noSpace.slice(atIdx + 1);
+        localPart = noSpace.slice(0, atIdx);
+        if (domainPart && domainPart !== "gmail.com" && !"gmail.com".startsWith(domainPart)) {
+          nonGmailWarning = true;
+        }
+      }
+      localPart = localPart.replace(/[^a-z0-9._+-]/g, "");
+      return { localPart, nonGmailWarning };
+    }
+
+    function updateEmailPreviewHint(localPart, nonGmailWarning = false) {
+      const hintEl = document.getElementById("emailPreviewHint");
+      if (!hintEl) return;
+      if (nonGmailWarning) {
+        hintEl.className = "gmail-preview-hint warn";
+        hintEl.textContent = "구글 플레이 테스트는 @gmail.com 고정입니다. 앞 아이디만 입력해 주세요.";
+        return;
+      }
+      hintEl.className = "gmail-preview-hint";
+      if (!localPart) {
+        hintEl.textContent = "아이디만 입력하시면 자동으로 @gmail.com이 붙어 접수됩니다.";
+      } else {
+        hintEl.innerHTML = `자동 완성 주소: <strong>${escapeHtml(localPart)}@gmail.com</strong>`;
+      }
+    }
+
+    function handleEmailLocalInput(inputEl) {
+      const { localPart, nonGmailWarning } = sanitizeGmailLocalPart(inputEl.value);
+      if (inputEl.value !== localPart) {
+        inputEl.value = localPart;
+      }
+      updateEmailPreviewHint(localPart, nonGmailWarning);
+    }
+
     async function handleApplySubmit(e) {
       e.preventDefault();
       const emailEl = document.getElementById("emailInput");
       const btn = document.getElementById("applyBtn");
       const resultBox = document.getElementById("applyResult");
 
-      const email = (emailEl.value || "").trim().toLowerCase();
+      const { localPart } = sanitizeGmailLocalPart(emailEl.value);
+      if (emailEl.value !== localPart) {
+        emailEl.value = localPart;
+      }
       resultBox.className = "status-banner";
       resultBox.textContent = "";
 
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      if (!localPart || !/^[a-z0-9](?:[a-z0-9._+-]*[a-z0-9])?$/.test(localPart) || /\.\./.test(localPart)) {
         resultBox.className = "status-banner error";
-        resultBox.textContent = "올바른 이메일 주소를 입력해 주세요. (예: example@gmail.com)";
+        resultBox.textContent = "올바른 구글(Gmail) 아이디를 입력해 주세요. (예: hong123 → hong123@gmail.com)";
         return;
       }
+      const email = `${localPart}@gmail.com`;
 
       btn.disabled = true;
       btn.textContent = "신청 중...";
@@ -663,6 +770,7 @@
             ? `✅ <strong>${escapeHtml(email)}</strong> 계정은 이미 신청되어 있습니다!<br>테스터 등록 후 초대 링크를 곧 보내드리겠습니다.`
             : `✅ <strong>${escapeHtml(email)}</strong> 신청이 익명으로 접수되었습니다!<br>플레이스토어 테스터 등록 후 초대 링크를 보내드리겠습니다.`;
           emailEl.value = "";
+          updateEmailPreviewHint("");
         } else {
           resultBox.className = "status-banner error";
           resultBox.textContent = data.message || "신청 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
