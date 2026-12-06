@@ -192,18 +192,26 @@
     }
 
     .gmail-preview-hint {
-      font-size: 12px;
-      color: #94A3B8;
-      padding-left: 2px;
-      min-height: 17px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #E0F2FE;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-top: 2px;
     }
 
     .gmail-preview-hint strong {
-      color: #38BDF8;
+      color: #7DD3FC;
+      font-weight: 800;
     }
 
     .gmail-preview-hint.warn {
-      color: #FBBF24;
+      color: #FDE68A;
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
     }
 
     .btn-primary {
@@ -539,7 +547,7 @@
               oninput="handleEmailLocalInput(this)">
             <span class="gmail-domain-fixed" aria-hidden="true">@gmail.com</span>
           </div>
-          <div id="emailPreviewHint" class="gmail-preview-hint">아이디만 입력하시면 자동으로 @gmail.com이 붙어 접수됩니다.</div>
+          <div id="emailPreviewHint" class="gmail-preview-hint">💡 아이디만 입력하시면 자동으로 <strong>@gmail.com</strong>이 붙어 접수됩니다.</div>
         </div>
 
         <button type="submit" id="applyBtn" class="btn-primary">익명으로 테스터 신청하기</button>
@@ -716,14 +724,14 @@
       if (!hintEl) return;
       if (nonGmailWarning) {
         hintEl.className = "gmail-preview-hint warn";
-        hintEl.textContent = "구글 플레이 테스트는 @gmail.com 고정입니다. 앞 아이디만 입력해 주세요.";
+        hintEl.textContent = "⚠️ 구글 플레이 테스트는 @gmail.com 고정입니다. 앞 아이디만 입력해 주세요.";
         return;
       }
       hintEl.className = "gmail-preview-hint";
       if (!localPart) {
-        hintEl.textContent = "아이디만 입력하시면 자동으로 @gmail.com이 붙어 접수됩니다.";
+        hintEl.innerHTML = "💡 아이디만 입력하시면 자동으로 <strong>@gmail.com</strong>이 붙어 접수됩니다.";
       } else {
-        hintEl.innerHTML = `자동 완성 주소: <strong>${escapeHtml(localPart)}@gmail.com</strong>`;
+        hintEl.innerHTML = `✅ 자동 완성 주소: <strong>${escapeHtml(localPart)}@gmail.com</strong>`;
       }
     }
 
