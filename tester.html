@@ -258,22 +258,54 @@
       margin-top: 2px;
     }
 
-    .admin-toolbar {
+    .admin-toolbar-groups {
       display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 10px;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .toolbar-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94A3B8;
+      letter-spacing: -0.01em;
+    }
+
+    .toolbar-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
     }
 
     .btn-sm {
-      padding: 8px 11px;
+      padding: 8px 6px;
       border-radius: 10px;
       border: 1px solid rgba(148, 163, 184, 0.3);
       background: rgba(15, 23, 42, 0.9);
       color: #E2E8F0;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+
+    .btn-sm.inline {
+      padding: 6px 9px;
+      font-size: 11.5px;
     }
 
     .btn-sm.blue {
@@ -332,10 +364,14 @@
       border-color: rgba(16, 185, 129, 0.25);
     }
 
+    .email-row.selected {
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
     .reg-check-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
       cursor: pointer;
       flex-shrink: 0;
       padding: 4px 2px;
@@ -345,20 +381,9 @@
     .reg-checkbox {
       width: 20px;
       height: 20px;
-      accent-color: #10B981;
+      accent-color: #38BDF8;
       cursor: pointer;
       margin: 0;
-    }
-
-    .reg-check-text {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #6EE7B7;
-      min-width: 24px;
-    }
-
-    .email-row.registered .reg-check-text {
-      color: #94A3B8;
     }
 
     .email-meta {
@@ -526,14 +551,42 @@
           </div>
         </div>
 
-        <div class="admin-toolbar">
-          <button type="button" class="btn-sm green" onclick="copyEmails('pending', 'comma')">📋 신규만 쉼표 복사</button>
-          <button type="button" class="btn-sm blue" onclick="copyEmails('all', 'comma')">📋 전체 쉼표 복사</button>
-          <button type="button" class="btn-sm blue" onclick="downloadCsv('pending')">📥 신규만 CSV</button>
-          <button type="button" class="btn-sm blue" onclick="downloadCsv('all')">📥 전체 CSV</button>
-          <button type="button" class="btn-sm green" onclick="markAllRegistered()">✓ 모두 등록완료 처리</button>
-          <button type="button" class="btn-sm" onclick="loadTesterList()">🔄 새로고침</button>
-          <button type="button" class="btn-sm danger" onclick="clearAllTesters()">🗑 전체 삭제</button>
+        <div class="admin-toolbar-groups">
+          <div class="toolbar-group">
+            <div class="toolbar-group-label">📋 이메일 복사 (쉼표 구분)</div>
+            <div class="toolbar-row">
+              <button type="button" class="btn-sm green" onclick="copyEmails('pending', 'comma')">신규만 복사</button>
+              <button type="button" class="btn-sm blue" onclick="copyEmails('selected', 'comma')">선택만 복사</button>
+              <button type="button" class="btn-sm blue" onclick="copyEmails('all', 'comma')">전체 복사</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <div class="toolbar-group-label">📥 CSV 파일 저장 (Play Console 업로드용)</div>
+            <div class="toolbar-row">
+              <button type="button" class="btn-sm green" onclick="downloadCsv('pending')">신규만 CSV</button>
+              <button type="button" class="btn-sm blue" onclick="downloadCsv('selected')">선택만 CSV</button>
+              <button type="button" class="btn-sm blue" onclick="downloadCsv('all')">전체 CSV</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <div class="toolbar-group-label">☑ 선택 · 등록 처리</div>
+            <div class="toolbar-row">
+              <button type="button" id="toggleSelectAllBtn" class="btn-sm" onclick="toggleSelectAll()">☑ 전체 선택</button>
+              <button type="button" id="markSelectedBtn" class="btn-sm green" onclick="markSelectedRegistered()">✓ 선택 등록 처리</button>
+              <button type="button" class="btn-sm green" onclick="markAllRegistered()">모두 등록완료</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <div class="toolbar-group-label">⚙ 목록 관리 (새로고침 · 삭제)</div>
+            <div class="toolbar-row">
+              <button type="button" class="btn-sm" onclick="loadTesterList()">🔄 새로고침</button>
+              <button type="button" id="deleteSelectedBtn" class="btn-sm danger" onclick="deleteSelectedTesters()">🗑 선택 삭제</button>
+              <button type="button" class="btn-sm danger" onclick="clearAllTesters()">🗑 전체 삭제</button>
+            </div>
+          </div>
         </div>
 
         <textarea id="copyPreviewBox" class="preview-box" rows="3" readonly
@@ -546,7 +599,7 @@
         <div class="privacy-note" style="margin-top:12px;">
           💡 <strong>Play Console 초간편 등록 팁</strong><br>
           • <strong>[전체 CSV]</strong>(또는 <strong>[신규만 CSV]</strong>)로 내려받아 Play Console → 비공개 테스트 → 테스터 → <em>[CSV 파일 업로드]</em>를 누르면 한 번에 등록됩니다.<br>
-          • 콘솔에 입력한 뒤 각 이메일 옆 <strong>체크박스</strong>를 체크(또는 <strong>[✓ 모두 등록완료 처리]</strong>)하면 서버에 영구 저장되어 다음 날 <strong>신규(미등록)</strong> 인원만 따로 골라낼 수 있습니다.
+          • 체크박스로 인원을 고른 뒤 <strong>[✓ 선택 등록 처리]</strong>(또는 <strong>[모두 등록완료]</strong>)를 눌러두면 다음 날 <strong>신규(미등록)</strong> 인원만 따로 골라내어 작업할 수 있습니다. (개별 행 오른쪽 버튼으로 등록 상태 변경도 가능)
         </div>
       </div>
     </div>
@@ -562,6 +615,7 @@
     const WORKER_BASE = "https://smart-parking-edge.jeongsomi71.workers.dev";
     const ADMIN_SESSION_KEY = "sp_tester_admin_key";
     let cachedItems = [];
+    const selectedEmails = new Set();
 
     window.addEventListener("DOMContentLoaded", () => {
       const params = new URLSearchParams(window.location.search);
@@ -662,16 +716,82 @@
       }
     }
 
+    function syncSelectionSet() {
+      const validSet = new Set(cachedItems.map((i) => String(i.email || "").toLowerCase()));
+      for (const email of Array.from(selectedEmails)) {
+        if (!validSet.has(email)) selectedEmails.delete(email);
+      }
+    }
+
+    function updateSelectionControls() {
+      const total = cachedItems.length;
+      const selectedCount = selectedEmails.size;
+      const toggleBtn = document.getElementById("toggleSelectAllBtn");
+      const markBtn = document.getElementById("markSelectedBtn");
+      const delBtn = document.getElementById("deleteSelectedBtn");
+      if (toggleBtn) {
+        const allSelected = total > 0 && selectedCount === total;
+        toggleBtn.textContent = allSelected ? "☐ 전체 해제" : "☑ 전체 선택";
+        toggleBtn.className = allSelected ? "btn-sm blue" : "btn-sm";
+      }
+      if (markBtn) {
+        markBtn.textContent = selectedCount > 0 ? `✓ 선택 등록 (${selectedCount})` : "✓ 선택 등록 처리";
+      }
+      if (delBtn) {
+        delBtn.textContent = selectedCount > 0 ? `🗑 선택 삭제 (${selectedCount})` : "🗑 선택 삭제";
+      }
+    }
+
+    function toggleSelectEmail(email, checked) {
+      const normalized = String(email || "").trim().toLowerCase();
+      if (!normalized) return;
+      if (checked) {
+        selectedEmails.add(normalized);
+      } else {
+        selectedEmails.delete(normalized);
+      }
+      renderEmailList();
+    }
+
+    function toggleSelectAll() {
+      if (cachedItems.length === 0) {
+        showAdminToast("선택할 이메일이 없습니다.", true);
+        return;
+      }
+      const allSelected = selectedEmails.size === cachedItems.length;
+      selectedEmails.clear();
+      if (!allSelected) {
+        for (const item of cachedItems) {
+          const email = String(item.email || "").trim().toLowerCase();
+          if (email) selectedEmails.add(email);
+        }
+      }
+      renderEmailList();
+    }
+
+    function getScopedItems(scope) {
+      if (scope === "pending") return cachedItems.filter((i) => !i.registered);
+      if (scope === "selected") {
+        return cachedItems.filter((i) => selectedEmails.has(String(i.email || "").toLowerCase()));
+      }
+      return cachedItems;
+    }
+
     function renderEmailList() {
+      syncSelectionSet();
       const pendingItems = cachedItems.filter((i) => !i.registered);
       const doneItems = cachedItems.filter((i) => !!i.registered);
+      const selectedItems = getScopedItems("selected");
 
       document.getElementById("totalCount").textContent = `${cachedItems.length}`;
       document.getElementById("pendingCount").textContent = `${pendingItems.length}`;
       document.getElementById("doneCount").textContent = `${doneItems.length}`;
 
-      const previewEmails = (pendingItems.length > 0 ? pendingItems : cachedItems).map((i) => i.email);
-      document.getElementById("copyPreviewBox").value = previewEmails.join(", ");
+      const previewSource = selectedItems.length > 0
+        ? selectedItems
+        : (pendingItems.length > 0 ? pendingItems : cachedItems);
+      document.getElementById("copyPreviewBox").value = previewSource.map((i) => i.email).join(", ");
+      updateSelectionControls();
 
       const listEl = document.getElementById("emailList");
       if (cachedItems.length === 0) {
@@ -681,19 +801,23 @@
       listEl.innerHTML = cachedItems.map((item) => {
         const dt = item.createdAtMs ? new Date(item.createdAtMs).toLocaleString("ko-KR") : "";
         const isReg = !!item.registered;
+        const normalized = String(item.email || "").toLowerCase();
+        const isChecked = selectedEmails.has(normalized);
+        const statusBtnClass = isReg ? "btn-sm inline" : "btn-sm inline green";
+        const statusLabel = isReg ? "등록됨" : "신규";
         return `
-          <div class="email-row ${isReg ? "registered" : ""}">
-            <label class="reg-check-wrap" title="체크하면 콘솔 등록 완료 상태로 저장됩니다">
-              <input type="checkbox" class="reg-checkbox" ${isReg ? "checked" : ""}
-                onchange="toggleRegistered('${escapeAttr(item.email)}', this.checked, this)">
-              <span class="reg-check-text">${isReg ? "완료" : "등록"}</span>
+          <div class="email-row ${isReg ? "registered" : ""} ${isChecked ? "selected" : ""}">
+            <label class="reg-check-wrap" title="체크박스로 선택 후 상단 [선택 등록 처리] / [선택 복사] 등을 실행할 수 있습니다">
+              <input type="checkbox" class="reg-checkbox" ${isChecked ? "checked" : ""}
+                onchange="toggleSelectEmail('${escapeAttr(item.email)}', this.checked)">
             </label>
             <div class="email-meta">
               <div class="email-addr" style="color:${isReg ? "#94A3B8" : "#F8FAFC"}; ${isReg ? "text-decoration:line-through;" : ""}">${escapeHtml(item.email)}</div>
               <div class="email-sub">${escapeHtml(dt)} · ${isReg ? "✅ 콘솔 등록 완료" : "🆕 미등록 (초대 대기)"}</div>
             </div>
             <div class="row-actions">
-              <button type="button" class="btn-sm danger" onclick="deleteOneTester('${escapeAttr(item.email)}')">삭제</button>
+              <button type="button" class="${statusBtnClass}" onclick="toggleRegistered('${escapeAttr(item.email)}', ${!isReg})">${statusLabel}</button>
+              <button type="button" class="btn-sm inline danger" onclick="deleteOneTester('${escapeAttr(item.email)}')">삭제</button>
             </div>
           </div>
         `;
@@ -706,10 +830,16 @@
       toast.textContent = msg;
     }
 
+    function emptyScopeMessage(scope, actionName) {
+      if (scope === "selected") return `${actionName}할 이메일을 먼저 체크박스로 선택해 주세요.`;
+      if (scope === "pending") return `신규(미등록) 이메일이 없습니다.`;
+      return `${actionName}할 이메일이 없습니다.`;
+    }
+
     async function copyEmails(scope, mode) {
-      const target = scope === "pending" ? cachedItems.filter((i) => !i.registered) : cachedItems;
+      const target = getScopedItems(scope);
       if (target.length === 0) {
-        showAdminToast(scope === "pending" ? "신규(미등록) 이메일이 없습니다." : "복사할 이메일이 없습니다.", true);
+        showAdminToast(emptyScopeMessage(scope, "복사"), true);
         return;
       }
       const emails = target.map((i) => i.email);
@@ -726,9 +856,9 @@
     }
 
     function downloadCsv(scope) {
-      const target = scope === "pending" ? cachedItems.filter((i) => !i.registered) : cachedItems;
+      const target = getScopedItems(scope);
       if (target.length === 0) {
-        showAdminToast(scope === "pending" ? "내보낼 신규 이메일이 없습니다." : "내보낼 이메일이 없습니다.", true);
+        showAdminToast(emptyScopeMessage(scope, "저장"), true);
         return;
       }
       const csvContent = target.map((i) => i.email).join("\n") + "\n";
@@ -737,7 +867,8 @@
       const a = document.createElement("a");
       const today = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = scope === "pending" ? `parking_testers_new_${today}.csv` : `parking_testers_all_${today}.csv`;
+      const suffix = scope === "pending" ? "new" : (scope === "selected" ? "selected" : "all");
+      a.download = `parking_testers_${suffix}_${today}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -745,9 +876,8 @@
       showAdminToast(`${target.length}개 이메일 CSV 파일을 다운로드했습니다. Play Console [CSV 파일 업로드]에 바로 올리세요.`);
     }
 
-    async function toggleRegistered(email, nextFlag, checkboxEl = null) {
+    async function toggleRegistered(email, nextFlag) {
       const key = sessionStorage.getItem(ADMIN_SESSION_KEY) || "";
-      if (checkboxEl) checkboxEl.disabled = true;
       try {
         const res = await fetch(`${WORKER_BASE}/api/tester/mark`, {
           method: "POST",
@@ -758,20 +888,39 @@
         if (res.ok && data.success) {
           cachedItems = Array.isArray(data.items) ? data.items : [];
           renderEmailList();
-          showAdminToast(nextFlag ? `${email} → 등록 완료로 체크했습니다.` : `${email} → 미등록 상태로 되돌렸습니다.`);
+          showAdminToast(nextFlag ? `${email} → 등록 완료로 표시했습니다.` : `${email} → 미등록 상태로 되돌렸습니다.`);
         } else {
-          if (checkboxEl) {
-            checkboxEl.checked = !nextFlag;
-            checkboxEl.disabled = false;
-          }
           showAdminToast("상태 변경 저장에 실패했습니다. 다시 시도해 주세요.", true);
         }
       } catch {
-        if (checkboxEl) {
-          checkboxEl.checked = !nextFlag;
-          checkboxEl.disabled = false;
-        }
         showAdminToast("네트워크 오류로 상태를 변경하지 못했습니다.", true);
+      }
+    }
+
+    async function markSelectedRegistered() {
+      const key = sessionStorage.getItem(ADMIN_SESSION_KEY) || "";
+      const targets = getScopedItems("selected").map((i) => i.email);
+      if (targets.length === 0) {
+        showAdminToast("먼저 체크박스로 등록 처리할 이메일을 선택해 주세요.", true);
+        return;
+      }
+      try {
+        const res = await fetch(`${WORKER_BASE}/api/tester/mark`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Admin-Key": key },
+          body: JSON.stringify({ emails: targets, registered: true })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          cachedItems = Array.isArray(data.items) ? data.items : [];
+          selectedEmails.clear();
+          renderEmailList();
+          showAdminToast(`선택한 ${targets.length}명을 등록 완료 상태로 처리했습니다.`);
+        } else {
+          showAdminToast("선택 등록 처리에 실패했습니다. 다시 시도해 주세요.", true);
+        }
+      } catch {
+        showAdminToast("네트워크 오류로 선택 등록 처리를 완료하지 못했습니다.", true);
       }
     }
 
@@ -790,8 +939,37 @@
       const data = await res.json();
       if (res.ok && data.success) {
         cachedItems = Array.isArray(data.items) ? data.items : [];
+        selectedEmails.clear();
         renderEmailList();
         showAdminToast(`${pendingCount}명을 등록 완료 상태로 표시했습니다.`);
+      }
+    }
+
+    async function deleteSelectedTesters() {
+      const key = sessionStorage.getItem(ADMIN_SESSION_KEY) || "";
+      const targets = getScopedItems("selected").map((i) => i.email);
+      if (targets.length === 0) {
+        showAdminToast("먼저 체크박스로 삭제할 이메일을 선택해 주세요.", true);
+        return;
+      }
+      if (!confirm(`선택한 이메일 ${targets.length}건을 삭제할까요? 삭제 후 복구할 수 없습니다.`)) return;
+      try {
+        const res = await fetch(`${WORKER_BASE}/api/tester/delete`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Admin-Key": key },
+          body: JSON.stringify({ emails: targets })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          cachedItems = Array.isArray(data.items) ? data.items : [];
+          selectedEmails.clear();
+          renderEmailList();
+          showAdminToast(`선택한 ${targets.length}건을 삭제했습니다.`);
+        } else {
+          showAdminToast("선택 삭제에 실패했습니다.", true);
+        }
+      } catch {
+        showAdminToast("네트워크 오류로 선택 삭제를 완료하지 못했습니다.", true);
       }
     }
 
