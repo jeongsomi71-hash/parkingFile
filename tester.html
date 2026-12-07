@@ -346,6 +346,39 @@
       background: rgba(15, 23, 42, 0.8);
       border: 1px solid rgba(148, 163, 184, 0.18);
       text-align: center;
+      cursor: pointer;
+      color: inherit;
+      font-family: inherit;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .stat-pill:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(30, 41, 59, 0.9);
+    }
+
+    .stat-pill.active {
+      background: rgba(2, 132, 199, 0.22);
+      border-color: rgba(56, 189, 248, 0.78);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
+    .stat-pill.active.pending {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.8);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35);
+    }
+
+    .stat-pill.active.registered {
+      background: rgba(148, 163, 184, 0.2);
+      border-color: rgba(148, 163, 184, 0.78);
+      box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.3);
+    }
+
+    .stat-pill.active.error {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(251, 191, 36, 0.82);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35);
     }
 
     .stat-num {
@@ -617,9 +650,9 @@
             <div class="gmail-input-wrap" style="flex:1;">
               <input type="text" id="checkEmailInput" class="gmail-local-input" placeholder="구글 아이디 입력"
                 inputmode="email" autocapitalize="none" spellcheck="false" required
-                style="padding:12px 8px 12px 13px; font-size:14px;"
-                oninput="handleCheckEmailInput(this)">
-              <span class="gmail-domain-fixed" aria-hidden="true" style="padding:12px 11px 12px 8px; font-size:13.5px;">@gmail.com</span>
+                style="padding:12px 8px 12px 13px; font-size:14px;" oninput="handleCheckEmailInput(this)">
+              <span class="gmail-domain-fixed" aria-hidden="true"
+                style="padding:12px 11px 12px 8px; font-size:13.5px;">@gmail.com</span>
             </div>
             <button type="submit" id="selfCheckBtn" class="btn-check">상태 확인</button>
           </div>
@@ -683,22 +716,22 @@
 
       <div id="adminListBox" style="display:none;">
         <div class="admin-stats">
-          <div class="stat-pill">
+          <button type="button" class="stat-pill active" id="filterAllBtn" onclick="setAdminStatusFilter('all')">
             <div class="stat-num" id="totalCount">0</div>
             <div class="stat-label">전체 신청</div>
-          </div>
-          <div class="stat-pill">
+          </button>
+          <button type="button" class="stat-pill" id="filterPendingBtn" onclick="setAdminStatusFilter('pending')">
             <div class="stat-num" id="pendingCount" style="color:#6EE7B7;">0</div>
             <div class="stat-label">신규(대기)</div>
-          </div>
-          <div class="stat-pill">
+          </button>
+          <button type="button" class="stat-pill" id="filterRegisteredBtn" onclick="setAdminStatusFilter('registered')">
             <div class="stat-num" id="doneCount" style="color:#94A3B8;">0</div>
             <div class="stat-label">등록 완료</div>
-          </div>
-          <div class="stat-pill">
+          </button>
+          <button type="button" class="stat-pill" id="filterErrorBtn" onclick="setAdminStatusFilter('error')">
             <div class="stat-num" id="errorCount" style="color:#FBBF24;">0</div>
             <div class="stat-label">오류 이메일</div>
-          </div>
+          </button>
         </div>
 
         <div class="admin-toolbar-groups">
@@ -721,21 +754,21 @@
           </div>
 
           <div class="toolbar-group">
-            <div class="toolbar-group-label">☑ 선택 · 등록 · 오류 처리</div>
-            <div class="toolbar-row two-col">
+            <div class="toolbar-group-label">☑ 선택 · 등록 상태 변경</div>
+            <div class="toolbar-row">
               <button type="button" id="toggleSelectAllBtn" class="btn-sm" onclick="toggleSelectAll()">☑ 전체 선택</button>
-              <button type="button" id="markSelectedBtn" class="btn-sm green" onclick="markSelectedStatus('registered')">✓ 선택 등록 처리</button>
-              <button type="button" id="unmarkSelectedBtn" class="btn-sm" onclick="markSelectedStatus('pending')">↩ 선택 미등록 처리</button>
-              <button type="button" id="errorSelectedBtn" class="btn-sm amber" onclick="markSelectedStatus('error')">⚠ 선택 오류 처리</button>
+              <button type="button" id="markSelectedBtn" class="btn-sm green"
+                onclick="markSelectedStatus('registered')">✓ 선택 등록 처리</button>
+              <button type="button" id="unmarkSelectedBtn" class="btn-sm" onclick="markSelectedStatus('pending')">↩ 선택 미등록</button>
             </div>
           </div>
 
           <div class="toolbar-group">
-            <div class="toolbar-group-label">⚙ 목록 관리 (새로고침 · 삭제)</div>
-            <div class="toolbar-row two-col">
+            <div class="toolbar-group-label">⚙ 목록 · 오류 · 삭제 관리</div>
+            <div class="toolbar-row">
               <button type="button" class="btn-sm" onclick="loadTesterList()">🔄 새로고침</button>
-              <button type="button" id="deleteSelectedBtn" class="btn-sm danger" onclick="deleteSelectedTesters()">🗑 선택
-                삭제</button>
+              <button type="button" id="errorSelectedBtn" class="btn-sm amber" onclick="markSelectedStatus('error')">⚠ 선택 오류</button>
+              <button type="button" id="deleteSelectedBtn" class="btn-sm danger" onclick="deleteSelectedTesters()">🗑 선택 삭제</button>
             </div>
           </div>
         </div>
@@ -767,6 +800,7 @@
     const WORKER_BASE = "https://smart-parking-edge.jeongsomi71.workers.dev";
     const ADMIN_SESSION_KEY = "sp_tester_admin_key";
     let cachedItems = [];
+    let adminStatusFilter = "all";
     const selectedEmails = new Set();
 
     window.addEventListener("DOMContentLoaded", () => {
@@ -993,8 +1027,11 @@
       }
     }
 
-    function updateSelectionControls() {
-      const total = cachedItems.length;
+    function updateSelectionControls(visibleItems = getVisibleItems()) {
+      const visibleCount = visibleItems.length;
+      const visibleSelectedCount = visibleItems.filter((i) =>
+        selectedEmails.has(String(i.email || "").toLowerCase())
+      ).length;
       const selectedCount = selectedEmails.size;
       const toggleBtn = document.getElementById("toggleSelectAllBtn");
       const markBtn = document.getElementById("markSelectedBtn");
@@ -1002,22 +1039,45 @@
       const errBtn = document.getElementById("errorSelectedBtn");
       const delBtn = document.getElementById("deleteSelectedBtn");
       if (toggleBtn) {
-        const allSelected = total > 0 && selectedCount === total;
-        toggleBtn.textContent = allSelected ? "☐ 전체 해제" : "☑ 전체 선택";
+        const allSelected = visibleCount > 0 && visibleSelectedCount === visibleCount;
+        toggleBtn.textContent = allSelected ? "☐ 선택 해제" : "☑ 전체 선택";
         toggleBtn.className = allSelected ? "btn-sm blue" : "btn-sm";
       }
       if (markBtn) {
         markBtn.textContent = selectedCount > 0 ? `✓ 선택 등록 (${selectedCount})` : "✓ 선택 등록 처리";
       }
       if (unmarkBtn) {
-        unmarkBtn.textContent = selectedCount > 0 ? `↩ 선택 미등록 (${selectedCount})` : "↩ 선택 미등록 처리";
+        unmarkBtn.textContent = selectedCount > 0 ? `↩ 선택 미등록 (${selectedCount})` : "↩ 선택 미등록";
       }
       if (errBtn) {
-        errBtn.textContent = selectedCount > 0 ? `⚠ 선택 오류 (${selectedCount})` : "⚠ 선택 오류 처리";
+        errBtn.textContent = selectedCount > 0 ? `⚠ 선택 오류 (${selectedCount})` : "⚠ 선택 오류";
       }
       if (delBtn) {
         delBtn.textContent = selectedCount > 0 ? `🗑 선택 삭제 (${selectedCount})` : "🗑 선택 삭제";
       }
+    }
+
+    function setAdminStatusFilter(nextFilter) {
+      adminStatusFilter = nextFilter || "all";
+      renderEmailList();
+    }
+
+    function updateFilterButtons() {
+      const btns = {
+        all: { el: document.getElementById("filterAllBtn"), cls: "stat-pill" },
+        pending: { el: document.getElementById("filterPendingBtn"), cls: "stat-pill pending" },
+        registered: { el: document.getElementById("filterRegisteredBtn"), cls: "stat-pill registered" },
+        error: { el: document.getElementById("filterErrorBtn"), cls: "stat-pill error" }
+      };
+      Object.entries(btns).forEach(([key, cfg]) => {
+        if (!cfg.el) return;
+        cfg.el.className = adminStatusFilter === key ? `${cfg.cls} active` : cfg.cls;
+      });
+    }
+
+    function getVisibleItems() {
+      if (adminStatusFilter === "all") return cachedItems;
+      return cachedItems.filter((i) => resolveTesterStatus(i) === adminStatusFilter);
     }
 
     function toggleSelectEmail(email, checked) {
@@ -1032,14 +1092,21 @@
     }
 
     function toggleSelectAll() {
-      if (cachedItems.length === 0) {
+      const targetItems = getVisibleItems();
+      if (targetItems.length === 0) {
         showAdminToast("선택할 이메일이 없습니다.", true);
         return;
       }
-      const allSelected = selectedEmails.size === cachedItems.length;
-      selectedEmails.clear();
-      if (!allSelected) {
-        for (const item of cachedItems) {
+      const allVisibleSelected = targetItems.every((item) =>
+        selectedEmails.has(String(item.email || "").trim().toLowerCase())
+      );
+      if (allVisibleSelected) {
+        for (const item of targetItems) {
+          const email = String(item.email || "").trim().toLowerCase();
+          if (email) selectedEmails.delete(email);
+        }
+      } else {
+        for (const item of targetItems) {
           const email = String(item.email || "").trim().toLowerCase();
           if (email) selectedEmails.add(email);
         }
@@ -1064,9 +1131,11 @@
 
     function renderEmailList() {
       syncSelectionSet();
+      updateFilterButtons();
       const pendingItems = cachedItems.filter((i) => resolveTesterStatus(i) === "pending");
       const doneItems = cachedItems.filter((i) => resolveTesterStatus(i) === "registered");
       const errorItems = cachedItems.filter((i) => resolveTesterStatus(i) === "error");
+      const visibleItems = getVisibleItems();
       const selectedItems = getScopedItems("selected");
 
       document.getElementById("totalCount").textContent = `${cachedItems.length}`;
@@ -1078,14 +1147,20 @@
         ? selectedItems
         : (pendingItems.length > 0 ? pendingItems : getScopedItems("all"));
       document.getElementById("copyPreviewBox").value = previewSource.map((i) => i.email).join(", ");
-      updateSelectionControls();
+      updateSelectionControls(visibleItems);
 
       const listEl = document.getElementById("emailList");
       if (cachedItems.length === 0) {
         listEl.innerHTML = `<div style="font-size:13px; color:#64748B; text-align:center; padding:18px 0;">아직 신청된 이메일이 없습니다.</div>`;
         return;
       }
-      listEl.innerHTML = cachedItems.map((item) => {
+      if (visibleItems.length === 0) {
+        const filterNames = { pending: "신규(대기)", registered: "등록 완료", error: "오류 이메일" };
+        const label = filterNames[adminStatusFilter] || "해당 상태";
+        listEl.innerHTML = `<div style="font-size:13px; color:#64748B; text-align:center; padding:18px 0;">${label} 이메일이 없습니다.</div>`;
+        return;
+      }
+      listEl.innerHTML = visibleItems.map((item) => {
         const dt = item.createdAtMs ? new Date(item.createdAtMs).toLocaleString("ko-KR") : "";
         const st = resolveTesterStatus(item);
         const isReg = st === "registered";
