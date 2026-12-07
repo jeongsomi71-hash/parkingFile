@@ -214,6 +214,43 @@
       border-color: rgba(245, 158, 11, 0.45);
     }
 
+    .self-check-box {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.22);
+    }
+
+    .self-check-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #E2E8F0;
+      margin-bottom: 8px;
+    }
+
+    .self-check-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .btn-check {
+      flex-shrink: 0;
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(2, 132, 199, 0.2);
+      color: #7DD3FC;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-check:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .btn-primary {
       width: 100%;
       padding: 15px;
@@ -572,6 +609,23 @@
         • 입력한 이메일은 다른 사람에게 절대 보이지 않으며 운영자만 확인합니다.<br>
         • 테스터 초대 링크 등록 목적 외에는 사용되지 않으며 정식 출시 후 일괄 파기됩니다.
       </div>
+
+      <div class="self-check-box">
+        <div class="self-check-title">🔍 이미 신청하셨나요? 내 등록 여부 바로 확인</div>
+        <form id="selfCheckForm" onsubmit="handleSelfCheckSubmit(event)">
+          <div class="self-check-row">
+            <div class="gmail-input-wrap" style="flex:1;">
+              <input type="text" id="checkEmailInput" class="gmail-local-input" placeholder="구글 아이디 입력"
+                inputmode="email" autocapitalize="none" spellcheck="false" required
+                style="padding:12px 8px 12px 13px; font-size:14px;"
+                oninput="handleCheckEmailInput(this)">
+              <span class="gmail-domain-fixed" aria-hidden="true" style="padding:12px 11px 12px 8px; font-size:13.5px;">@gmail.com</span>
+            </div>
+            <button type="submit" id="selfCheckBtn" class="btn-check">상태 확인</button>
+          </div>
+        </form>
+        <div id="selfCheckResult" class="status-banner"></div>
+      </div>
     </div>
 
     <!-- 1b. App Guide & Onboarding Notice Card -->
@@ -767,6 +821,78 @@
       updateEmailPreviewHint(localPart, nonGmailWarning);
     }
 
+    function handleCheckEmailInput(inputEl) {
+      const { localPart } = sanitizeGmailLocalPart(inputEl.value);
+      if (inputEl.value !== localPart) {
+        inputEl.value = localPart;
+      }
+    }
+
+    async function handleSelfCheckSubmit(e) {
+      e.preventDefault();
+      const inputEl = document.getElementById("checkEmailInput");
+      const btn = document.getElementById("selfCheckBtn");
+      const resultBox = document.getElementById("selfCheckResult");
+
+      const { localPart } = sanitizeGmailLocalPart(inputEl.value);
+      if (inputEl.value !== localPart) {
+        inputEl.value = localPart;
+      }
+      resultBox.removeAttribute("style");
+      resultBox.className = "status-banner";
+      resultBox.textContent = "";
+
+      if (!localPart || !/^[a-z0-9](?:[a-z0-9._+-]*[a-z0-9])?$/.test(localPart) || /\.\./.test(localPart)) {
+        resultBox.className = "status-banner error";
+        resultBox.textContent = "확인하실 구글(Gmail) 아이디를 올바르게 입력해 주세요.";
+        return;
+      }
+      const email = `${localPart}@gmail.com`;
+
+      btn.disabled = true;
+      btn.textContent = "조회 중...";
+      try {
+        const res = await fetch(`${WORKER_BASE}/api/tester/check`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          resultBox.className = "status-banner error";
+          resultBox.textContent = data.message || "조회 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
+          return;
+        }
+        if (data.status === "registered") {
+          resultBox.className = "status-banner success";
+          resultBox.innerHTML = `✅ <strong>${escapeHtml(email)}</strong> 계정은 Play Console 테스터 등록이 완료되었습니다!<br>별도 안내된 구글 플레이 초대 링크를 눌러 '테스터 되기' 후 앱을 설치해 주세요.`;
+        } else if (data.status === "pending") {
+          resultBox.className = "status-banner";
+          resultBox.style.display = "block";
+          resultBox.style.background = "rgba(56, 189, 248, 0.12)";
+          resultBox.style.border = "1px solid rgba(56, 189, 248, 0.35)";
+          resultBox.style.color = "#BAE6FD";
+          resultBox.innerHTML = `⏳ <strong>${escapeHtml(email)}</strong> 계정은 정상 접수되어 등록 대기 중입니다. 조금만 기다려 주세요.`;
+        } else if (data.status === "error") {
+          resultBox.className = "status-banner error";
+          resultBox.innerHTML = `⚠️ <strong>${escapeHtml(email)}</strong> 계정은 오류 이메일로 확인되어 등록되지 못했습니다.<br>구글 아이디(@gmail.com) 오타 여부를 확인한 뒤 위 신청 입력칸에 정확한 아이디로 다시 신청해 주세요.`;
+          const applyInput = document.getElementById("emailInput");
+          if (applyInput) {
+            applyInput.focus();
+          }
+        } else {
+          resultBox.className = "status-banner error";
+          resultBox.innerHTML = `ℹ️ <strong>${escapeHtml(email)}</strong> 계정은 신청 내역이 없습니다.<br>위 입력칸에서 구글 아이디를 입력해 신청해 주세요.`;
+        }
+      } catch {
+        resultBox.className = "status-banner error";
+        resultBox.textContent = "네트워크 연결을 확인한 뒤 다시 조회해 주세요.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "상태 확인";
+      }
+    }
+
     async function handleApplySubmit(e) {
       e.preventDefault();
       const emailEl = document.getElementById("emailInput");
@@ -777,6 +903,7 @@
       if (emailEl.value !== localPart) {
         emailEl.value = localPart;
       }
+      resultBox.removeAttribute("style");
       resultBox.className = "status-banner";
       resultBox.textContent = "";
 
