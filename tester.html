@@ -297,14 +297,14 @@
     }
 
     .admin-stats {
-      display: flex;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
       margin-bottom: 12px;
     }
 
     .stat-pill {
-      flex: 1;
-      padding: 10px 12px;
+      padding: 9px 6px;
       border-radius: 12px;
       background: rgba(15, 23, 42, 0.8);
       border: 1px solid rgba(148, 163, 184, 0.18);
@@ -389,6 +389,12 @@
       color: #6EE7B7;
     }
 
+    .btn-sm.amber {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #FCD34D;
+    }
+
     .btn-sm.danger {
       background: rgba(239, 68, 68, 0.16);
       border-color: rgba(239, 68, 68, 0.45);
@@ -431,6 +437,11 @@
     .email-row.registered {
       background: rgba(15, 23, 42, 0.48);
       border-color: rgba(16, 185, 129, 0.25);
+    }
+
+    .email-row.error-email {
+      background: rgba(127, 29, 29, 0.22);
+      border-color: rgba(248, 113, 113, 0.38);
     }
 
     .email-row.selected {
@@ -547,7 +558,8 @@
               oninput="handleEmailLocalInput(this)">
             <span class="gmail-domain-fixed" aria-hidden="true">@gmail.com</span>
           </div>
-          <div id="emailPreviewHint" class="gmail-preview-hint">💡 아이디만 입력하시면 자동으로 <strong>@gmail.com</strong>이 붙어 접수됩니다.</div>
+          <div id="emailPreviewHint" class="gmail-preview-hint">💡 아이디만 입력하시면 자동으로 <strong>@gmail.com</strong>이 붙어
+            접수됩니다.</div>
         </div>
 
         <button type="submit" id="applyBtn" class="btn-primary">익명으로 테스터 신청하기</button>
@@ -568,9 +580,12 @@
         <div class="guide-section">
           <div class="guide-title">📌 이런 점이 편해요</div>
           <ul class="guide-list">
-            <li>• <strong>자동 기록:</strong> 입차 알림 또는 차량 블루투스 연결이 끊어지면 알아서 켜지고, 공동현관 출입문 앞을 지나면 주차 층수·출입문(주출입구/안쪽문)·이동 걸음 수가 자동 저장됩니다.</li>
-            <li>• <strong>한눈에 확인:</strong> 바탕화면 위젯이나 앱 첫 화면에서 바로 내 차 위치를 확인할 수 있고, 돌아갈 때 도착한 문 기준 방향·거리 힌트와 사진 메모도 지원합니다.</li>
-            <li>• <strong>생활 편의:</strong> 오늘 날씨·만보기 적립·인근 최저가 주유소·차량 소모품 최저가 정보도 함께 볼 수 있어요. <span class="guide-sub">(안드로이드 전용)</span></li>
+            <li>• <strong>자동 기록:</strong> 입차 알림 또는 차량 블루투스 연결이 끊어지면 알아서 켜지고, 공동현관 출입문 앞을 지나면 주차 층수·출입문(주출입구/안쪽문)·이동 걸음
+              수가 자동 저장됩니다.</li>
+            <li>• <strong>한눈에 확인:</strong> 바탕화면 위젯이나 앱 첫 화면에서 바로 내 차 위치를 확인할 수 있고, 돌아갈 때 도착한 문 기준 방향·거리 힌트와 사진 메모도
+              지원합니다.</li>
+            <li>• <strong>생활 편의:</strong> 오늘 날씨·만보기 적립·인근 최저가 주유소·차량 소모품 최저가 정보도 함께 볼 수 있어요. <span
+                class="guide-sub">(안드로이드 전용)</span></li>
           </ul>
         </div>
 
@@ -578,7 +593,8 @@
           <div class="guide-title">📲 참여 방법 (댓글에 메일 공개 없이 10초 신청)</div>
           <ul class="guide-list">
             <li>1. 아직 구글 플레이 정식 출시 전이라 비공개 테스트로 배포 중입니다.</li>
-            <li>2. 위 입력칸에 플레이스토어에 쓰시는 <strong>구글 이메일(Gmail)</strong>만 익명으로 남겨주세요. <span class="guide-sub">(다른 사람에게 보이지 않으며 운영자만 확인합니다)</span></li>
+            <li>2. 위 입력칸에 플레이스토어에 쓰시는 <strong>구글 이메일(Gmail)</strong>만 익명으로 남겨주세요. <span class="guide-sub">(다른 사람에게 보이지
+                않으며 운영자만 확인합니다)</span></li>
             <li>3. 테스터 등록 후 구글 플레이 설치 초대 링크를 별도로 안내해 드리겠습니다.</li>
           </ul>
         </div>
@@ -588,7 +604,8 @@
           <ul class="guide-list">
             <li>1. 앱 실행 후 안내에 따라 <strong>위치·블루투스·알림 접근 등 권한 허용</strong></li>
             <li>2. <strong>거주 아파트 단지 · 내 동 · 차량 번호 4자리(또는 차량 블루투스)</strong> 선택</li>
-            <li>3. 이후부터는 시동 끄고 출입문으로 걸어 나오시면 자동 기록됩니다! <span class="guide-sub">(신호 미등록 동/타 단지는 문 앞에서 3번만 수동 기록하면 다음부터 자동 학습됩니다)</span></li>
+            <li>3. 이후부터는 시동 끄고 출입문으로 걸어 나오시면 자동 기록됩니다! <span class="guide-sub">(신호 미등록 동/타 단지는 문 앞에서 3번만 수동 기록하면 다음부터 자동
+                학습됩니다)</span></li>
           </ul>
         </div>
       </div>
@@ -618,11 +635,15 @@
           </div>
           <div class="stat-pill">
             <div class="stat-num" id="pendingCount" style="color:#6EE7B7;">0</div>
-            <div class="stat-label">신규(미등록)</div>
+            <div class="stat-label">신규(대기)</div>
           </div>
           <div class="stat-pill">
             <div class="stat-num" id="doneCount" style="color:#94A3B8;">0</div>
             <div class="stat-label">등록 완료</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-num" id="errorCount" style="color:#FBBF24;">0</div>
+            <div class="stat-label">오류 이메일</div>
           </div>
         </div>
 
@@ -646,11 +667,12 @@
           </div>
 
           <div class="toolbar-group">
-            <div class="toolbar-group-label">☑ 선택 · 등록 처리</div>
-            <div class="toolbar-row">
+            <div class="toolbar-group-label">☑ 선택 · 등록 · 오류 처리</div>
+            <div class="toolbar-row two-col">
               <button type="button" id="toggleSelectAllBtn" class="btn-sm" onclick="toggleSelectAll()">☑ 전체 선택</button>
-              <button type="button" id="markSelectedBtn" class="btn-sm green" onclick="markSelectedStatus(true)">✓ 선택 등록 처리</button>
-              <button type="button" id="unmarkSelectedBtn" class="btn-sm" onclick="markSelectedStatus(false)">↩ 선택 미등록 처리</button>
+              <button type="button" id="markSelectedBtn" class="btn-sm green" onclick="markSelectedStatus('registered')">✓ 선택 등록 처리</button>
+              <button type="button" id="unmarkSelectedBtn" class="btn-sm" onclick="markSelectedStatus('pending')">↩ 선택 미등록 처리</button>
+              <button type="button" id="errorSelectedBtn" class="btn-sm amber" onclick="markSelectedStatus('error')">⚠ 선택 오류 처리</button>
             </div>
           </div>
 
@@ -658,22 +680,24 @@
             <div class="toolbar-group-label">⚙ 목록 관리 (새로고침 · 삭제)</div>
             <div class="toolbar-row two-col">
               <button type="button" class="btn-sm" onclick="loadTesterList()">🔄 새로고침</button>
-              <button type="button" id="deleteSelectedBtn" class="btn-sm danger" onclick="deleteSelectedTesters()">🗑 선택 삭제</button>
+              <button type="button" id="deleteSelectedBtn" class="btn-sm danger" onclick="deleteSelectedTesters()">🗑 선택
+                삭제</button>
             </div>
           </div>
         </div>
 
         <textarea id="copyPreviewBox" class="preview-box" rows="3" readonly
-          placeholder="여기에 Play Console 붙여넣기용 이메일 목록이 표시됩니다."
-          onclick="this.select()"></textarea>
+          placeholder="여기에 Play Console 붙여넣기용 이메일 목록이 표시됩니다." onclick="this.select()"></textarea>
 
         <div id="adminCopyToast" class="status-banner" style="margin-top:0; margin-bottom:10px;"></div>
         <div id="emailList" class="email-list"></div>
 
         <div class="privacy-note" style="margin-top:12px;">
           💡 <strong>Play Console 초간편 등록 팁</strong><br>
-          • <strong>[전체 CSV]</strong>(또는 <strong>[신규만 CSV]</strong>)로 내려받아 Play Console → 비공개 테스트 → 테스터 → <em>[CSV 파일 업로드]</em>를 누르면 한 번에 등록됩니다.<br>
-          • 체크박스로 인원을 고른 뒤(또는 <strong>[☑ 전체 선택]</strong>) <strong>[✓ 선택 등록 처리]</strong>를 눌러두면 다음 날 <strong>신규(미등록)</strong> 인원만 따로 골라내어 작업할 수 있습니다. (개별 행 오른쪽 버튼으로 등록 상태 변경도 가능)
+          • <strong>[전체 CSV]</strong>(또는 <strong>[신규만 CSV]</strong>)로 내려받아 Play Console → 비공개 테스트 → 테스터 → <em>[CSV 파일
+            업로드]</em>를 누르면 한 번에 등록됩니다.<br>
+          • 체크박스로 인원을 고른 뒤(또는 <strong>[☑ 전체 선택]</strong>) <strong>[✓ 선택 등록 처리]</strong>를 눌러두면 다음 날
+          <strong>신규(미등록)</strong> 인원만 따로 골라내어 작업할 수 있습니다. (개별 행 오른쪽 버튼으로 등록 상태 변경도 가능)
         </div>
       </div>
     </div>
@@ -848,6 +872,7 @@
       const toggleBtn = document.getElementById("toggleSelectAllBtn");
       const markBtn = document.getElementById("markSelectedBtn");
       const unmarkBtn = document.getElementById("unmarkSelectedBtn");
+      const errBtn = document.getElementById("errorSelectedBtn");
       const delBtn = document.getElementById("deleteSelectedBtn");
       if (toggleBtn) {
         const allSelected = total > 0 && selectedCount === total;
@@ -859,6 +884,9 @@
       }
       if (unmarkBtn) {
         unmarkBtn.textContent = selectedCount > 0 ? `↩ 선택 미등록 (${selectedCount})` : "↩ 선택 미등록 처리";
+      }
+      if (errBtn) {
+        errBtn.textContent = selectedCount > 0 ? `⚠ 선택 오류 (${selectedCount})` : "⚠ 선택 오류 처리";
       }
       if (delBtn) {
         delBtn.textContent = selectedCount > 0 ? `🗑 선택 삭제 (${selectedCount})` : "🗑 선택 삭제";
@@ -892,27 +920,36 @@
       renderEmailList();
     }
 
+    function resolveTesterStatus(item) {
+      if (item?.status === "error" || item?.errorEmail) return "error";
+      if (item?.status === "registered" || item?.registered) return "registered";
+      return "pending";
+    }
+
     function getScopedItems(scope) {
-      if (scope === "pending") return cachedItems.filter((i) => !i.registered);
+      if (scope === "pending") return cachedItems.filter((i) => resolveTesterStatus(i) === "pending");
       if (scope === "selected") {
         return cachedItems.filter((i) => selectedEmails.has(String(i.email || "").toLowerCase()));
       }
+      if (scope === "all") return cachedItems.filter((i) => resolveTesterStatus(i) !== "error");
       return cachedItems;
     }
 
     function renderEmailList() {
       syncSelectionSet();
-      const pendingItems = cachedItems.filter((i) => !i.registered);
-      const doneItems = cachedItems.filter((i) => !!i.registered);
+      const pendingItems = cachedItems.filter((i) => resolveTesterStatus(i) === "pending");
+      const doneItems = cachedItems.filter((i) => resolveTesterStatus(i) === "registered");
+      const errorItems = cachedItems.filter((i) => resolveTesterStatus(i) === "error");
       const selectedItems = getScopedItems("selected");
 
       document.getElementById("totalCount").textContent = `${cachedItems.length}`;
       document.getElementById("pendingCount").textContent = `${pendingItems.length}`;
       document.getElementById("doneCount").textContent = `${doneItems.length}`;
+      document.getElementById("errorCount").textContent = `${errorItems.length}`;
 
       const previewSource = selectedItems.length > 0
         ? selectedItems
-        : (pendingItems.length > 0 ? pendingItems : cachedItems);
+        : (pendingItems.length > 0 ? pendingItems : getScopedItems("all"));
       document.getElementById("copyPreviewBox").value = previewSource.map((i) => i.email).join(", ");
       updateSelectionControls();
 
@@ -923,23 +960,29 @@
       }
       listEl.innerHTML = cachedItems.map((item) => {
         const dt = item.createdAtMs ? new Date(item.createdAtMs).toLocaleString("ko-KR") : "";
-        const isReg = !!item.registered;
+        const st = resolveTesterStatus(item);
+        const isReg = st === "registered";
+        const isErr = st === "error";
         const normalized = String(item.email || "").toLowerCase();
         const isChecked = selectedEmails.has(normalized);
-        const statusBtnClass = isReg ? "btn-sm inline" : "btn-sm inline green";
-        const statusLabel = isReg ? "등록됨" : "신규";
+        const rowClass = isErr ? "error-email" : (isReg ? "registered" : "");
+        const statusBtnClass = isErr ? "btn-sm inline amber" : (isReg ? "btn-sm inline" : "btn-sm inline green");
+        const statusLabel = isErr ? "오류이메일" : (isReg ? "등록됨" : "신규");
+        const nextRowStatus = isErr || isReg ? "pending" : "registered";
+        const subStatusText = isErr ? "⚠ 오류 이메일 (복사·CSV 제외)" : (isReg ? "✅ 콘솔 등록 완료" : "🆕 미등록 (초대 대기)");
+        const addrColor = isErr ? "#FCA5A5" : (isReg ? "#94A3B8" : "#F8FAFC");
         return `
-          <div class="email-row ${isReg ? "registered" : ""} ${isChecked ? "selected" : ""}">
-            <label class="reg-check-wrap" title="체크박스로 선택 후 상단 [선택 등록 처리] / [선택 복사] 등을 실행할 수 있습니다">
+          <div class="email-row ${rowClass} ${isChecked ? "selected" : ""}">
+            <label class="reg-check-wrap" title="체크박스로 선택 후 상단 [선택 등록 처리] / [선택 오류 처리] 등을 실행할 수 있습니다">
               <input type="checkbox" class="reg-checkbox" ${isChecked ? "checked" : ""}
                 onchange="toggleSelectEmail('${escapeAttr(item.email)}', this.checked)">
             </label>
             <div class="email-meta">
-              <div class="email-addr" style="color:${isReg ? "#94A3B8" : "#F8FAFC"}; ${isReg ? "text-decoration:line-through;" : ""}">${escapeHtml(item.email)}</div>
-              <div class="email-sub">${escapeHtml(dt)} · ${isReg ? "✅ 콘솔 등록 완료" : "🆕 미등록 (초대 대기)"}</div>
+              <div class="email-addr" style="color:${addrColor}; ${isReg || isErr ? "text-decoration:line-through;" : ""}">${escapeHtml(item.email)}</div>
+              <div class="email-sub">${escapeHtml(dt)} · ${subStatusText}</div>
             </div>
             <div class="row-actions">
-              <button type="button" class="${statusBtnClass}" onclick="toggleRegistered('${escapeAttr(item.email)}', ${!isReg})">${statusLabel}</button>
+              <button type="button" class="${statusBtnClass}" onclick="toggleStatus('${escapeAttr(item.email)}', '${nextRowStatus}')">${statusLabel}</button>
               <button type="button" class="btn-sm inline danger" onclick="deleteOneTester('${escapeAttr(item.email)}')">삭제</button>
             </div>
           </div>
@@ -999,19 +1042,30 @@
       showAdminToast(`${target.length}개 이메일 CSV 파일을 다운로드했습니다. Play Console [CSV 파일 업로드]에 바로 올리세요.`);
     }
 
-    async function toggleRegistered(email, nextFlag) {
+    async function applyTesterStatus(targets, nextStatus) {
       const key = sessionStorage.getItem(ADMIN_SESSION_KEY) || "";
+      const labelMap = {
+        registered: "등록 완료",
+        pending: "미등록",
+        error: "오류 이메일"
+      };
+      const statusLabel = labelMap[nextStatus] || "미등록";
+      const res = await fetch(`${WORKER_BASE}/api/tester/mark`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Admin-Key": key },
+        body: JSON.stringify({ emails: targets, status: nextStatus, registered: nextStatus === "registered" })
+      });
+      const data = await res.json();
+      return { ok: res.ok && data.success, data, statusLabel };
+    }
+
+    async function toggleStatus(email, nextStatus) {
       try {
-        const res = await fetch(`${WORKER_BASE}/api/tester/mark`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "X-Admin-Key": key },
-          body: JSON.stringify({ email, registered: nextFlag })
-        });
-        const data = await res.json();
-        if (res.ok && data.success) {
+        const { ok, data, statusLabel } = await applyTesterStatus([email], nextStatus);
+        if (ok) {
           cachedItems = Array.isArray(data.items) ? data.items : [];
           renderEmailList();
-          showAdminToast(nextFlag ? `${email} → 등록 완료로 표시했습니다.` : `${email} → 미등록 상태로 되돌렸습니다.`);
+          showAdminToast(`${email} → ${statusLabel} 상태로 변경했습니다.`);
         } else {
           showAdminToast("상태 변경 저장에 실패했습니다. 다시 시도해 주세요.", true);
         }
@@ -1020,30 +1074,25 @@
       }
     }
 
-    async function markSelectedStatus(registeredFlag) {
-      const key = sessionStorage.getItem(ADMIN_SESSION_KEY) || "";
+    async function markSelectedStatus(nextStatus) {
       const targets = getScopedItems("selected").map((i) => i.email);
-      const actionLabel = registeredFlag ? "등록 완료 처리" : "미등록 처리";
+      const actionMap = {
+        registered: "등록 완료 처리",
+        pending: "미등록 처리",
+        error: "오류 이메일 처리"
+      };
+      const actionLabel = actionMap[nextStatus] || "상태 변경";
       if (targets.length === 0) {
         showAdminToast(`먼저 체크박스로 ${actionLabel}할 이메일을 선택해 주세요.`, true);
         return;
       }
       try {
-        const res = await fetch(`${WORKER_BASE}/api/tester/mark`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "X-Admin-Key": key },
-          body: JSON.stringify({ emails: targets, registered: registeredFlag })
-        });
-        const data = await res.json();
-        if (res.ok && data.success) {
+        const { ok, data, statusLabel } = await applyTesterStatus(targets, nextStatus);
+        if (ok) {
           cachedItems = Array.isArray(data.items) ? data.items : [];
           selectedEmails.clear();
           renderEmailList();
-          showAdminToast(
-            registeredFlag
-              ? `선택한 ${targets.length}명을 등록 완료 상태로 처리했습니다.`
-              : `선택한 ${targets.length}명을 미등록 상태로 되돌렸습니다.`
-          );
+          showAdminToast(`선택한 ${targets.length}명을 '${statusLabel}' 상태로 처리했습니다.`);
         } else {
           showAdminToast(`선택 ${actionLabel}에 실패했습니다. 다시 시도해 주세요.`, true);
         }
