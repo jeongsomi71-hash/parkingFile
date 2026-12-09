@@ -759,7 +759,8 @@
               <button type="button" id="toggleSelectAllBtn" class="btn-sm" onclick="toggleSelectAll()">☑ 전체 선택</button>
               <button type="button" id="markSelectedBtn" class="btn-sm green"
                 onclick="markSelectedStatus('registered')">✓ 선택 등록 처리</button>
-              <button type="button" id="unmarkSelectedBtn" class="btn-sm" onclick="markSelectedStatus('pending')">↩ 선택 미등록</button>
+              <button type="button" id="unmarkSelectedBtn" class="btn-sm" onclick="markSelectedStatus('pending')">↩ 선택
+                미등록</button>
             </div>
           </div>
 
@@ -767,8 +768,10 @@
             <div class="toolbar-group-label">⚙ 목록 · 오류 · 삭제 관리</div>
             <div class="toolbar-row">
               <button type="button" class="btn-sm" onclick="loadTesterList()">🔄 새로고침</button>
-              <button type="button" id="errorSelectedBtn" class="btn-sm amber" onclick="markSelectedStatus('error')">⚠ 선택 오류</button>
-              <button type="button" id="deleteSelectedBtn" class="btn-sm danger" onclick="deleteSelectedTesters()">🗑 선택 삭제</button>
+              <button type="button" id="errorSelectedBtn" class="btn-sm amber" onclick="markSelectedStatus('error')">⚠
+                선택 오류</button>
+              <button type="button" id="deleteSelectedBtn" class="btn-sm danger" onclick="deleteSelectedTesters()">🗑 선택
+                삭제</button>
             </div>
           </div>
         </div>
@@ -899,7 +902,7 @@
         }
         if (data.status === "registered") {
           resultBox.className = "status-banner success";
-          resultBox.innerHTML = `✅ <strong>${escapeHtml(email)}</strong> 계정은 Play Console 테스터 등록이 완료되었습니다!<br>별도 안내된 구글 플레이 초대 링크를 눌러 '테스터 되기' 후 앱을 설치해 주세요.`;
+          resultBox.innerHTML = `✅ <strong>${escapeHtml(email)}</strong> 계정은 Play Console 테스터 등록이 완료되었습니다!<br>아래 순서대로 1단계 승인 후 Play 스토어에서 앱을 설치해 주세요.<div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;"><a href="https://play.google.com/apps/testing/com.parkingwhere.app" target="_blank" rel="noopener" style="display:block; text-align:center; padding:11px 12px; border-radius:10px; background:#0284C7; color:#FFFFFF; font-weight:800; text-decoration:none; font-size:13.5px;">① [1단계] 테스터 참여 승인하기 (최초 1회)</a><a href="https://play.google.com/store/apps/details?id=com.parkingwhere.app" target="_blank" rel="noopener" style="display:block; text-align:center; padding:11px 12px; border-radius:10px; background:#059669; color:#FFFFFF; font-weight:800; text-decoration:none; font-size:13.5px;">② [2단계] Play 스토어에서 설치 · 업데이트</a></div>`;
         } else if (data.status === "pending") {
           resultBox.className = "status-banner";
           resultBox.style.display = "block";
