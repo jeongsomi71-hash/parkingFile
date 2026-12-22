@@ -12,7 +12,7 @@
 ---
 
 ## 📥 APK 직접 다운로드 (Direct Download)
-* **[📥 스마트 주차 앱 최신 버전 (parking-app.apk)](https://github.com/jeongsomi71-hash/parkingFile/raw/main/parking-app.apk)**
+* **[📥 스마트 주차 앱 최신 버전 (parking-app.apk · v6.9.19)](https://github.com/jeongsomi71-hash/parkingFile/raw/main/parking-app.apk)**
 
 ---
 
