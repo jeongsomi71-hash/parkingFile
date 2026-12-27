@@ -778,6 +778,20 @@
         </div>
 
         <div class="admin-toolbar-groups">
+          <div class="toolbar-group" style="border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.08);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div class="toolbar-group-label" style="color:#6EE7B7;">📧 안내 메일 분할 발송 (40명 이하)</div>
+              <span id="batchProgressLabel" style="font-size:11px; font-weight:700; color:#BAE6FD;">미발송 0명 · 완료 0명</span>
+            </div>
+            <div class="toolbar-row two-col">
+              <button type="button" id="selectBatch40Btn" class="btn-sm blue" onclick="selectBatch40Emails()">☑ 이메일 대상 선택 (최대 40명)</button>
+              <button type="button" id="markBatchSentBtn" class="btn-sm green" onclick="markSelectedEmailed()">✓ 처리 (발송 완료)</button>
+            </div>
+            <div style="display:flex; justify-content:flex-end; margin-top:2px;">
+              <button type="button" class="link-muted" style="font-size:11px;" onclick="resetEmailedHistory()">↺ 발송 완료 기록 초기화</button>
+            </div>
+          </div>
+
           <div class="toolbar-group">
             <div class="toolbar-group-label">📋 이메일 복사 (쉼표 구분)</div>
             <div class="toolbar-row">
@@ -846,9 +860,28 @@
     const WORKER_BASE = "https://smart-parking-edge.jeongsomi71.workers.dev";
     const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.parkingwhere.app";
     const ADMIN_SESSION_KEY = "sp_tester_admin_key";
+    const EMAILED_STORAGE_KEY = "sp_tester_launch_emailed_v1";
     let cachedItems = [];
     let adminStatusFilter = "all";
     const selectedEmails = new Set();
+
+    function loadEmailedSet() {
+      try {
+        const raw = localStorage.getItem(EMAILED_STORAGE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr.map((e) => String(e || "").trim().toLowerCase()).filter(Boolean) : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveEmailedSet(set) {
+      try {
+        localStorage.setItem(EMAILED_STORAGE_KEY, JSON.stringify(Array.from(set)));
+      } catch {}
+    }
+
+    const emailedSet = loadEmailedSet();
 
     window.addEventListener("DOMContentLoaded", () => {
       const params = new URLSearchParams(window.location.search);
@@ -956,6 +989,79 @@
       if (delBtn) {
         delBtn.textContent = selectedCount > 0 ? `🗑 선택 삭제 (${selectedCount})` : "🗑 선택 삭제";
       }
+      const eligibleItems = getScopedItems("all");
+      const unsentItems = eligibleItems.filter((i) => !emailedSet.has(String(i.email || "").trim().toLowerCase()));
+      const sentCount = eligibleItems.length - unsentItems.length;
+      const batchProgressLabel = document.getElementById("batchProgressLabel");
+      const selectBatchBtn = document.getElementById("selectBatch40Btn");
+      const markBatchBtn = document.getElementById("markBatchSentBtn");
+      if (batchProgressLabel) {
+        batchProgressLabel.textContent = `미발송 ${unsentItems.length}명 · 완료 ${sentCount}명`;
+      }
+      if (selectBatchBtn) {
+        const nextPick = Math.min(40, unsentItems.length);
+        selectBatchBtn.textContent = nextPick > 0 ? `☑ 이메일 대상 선택 (${nextPick}명)` : "☑ 이메일 대상 선택 (완료)";
+      }
+      if (markBatchBtn) {
+        markBatchBtn.textContent = selectedCount > 0 ? `✓ 처리 (${selectedCount}명 발송완료)` : "✓ 처리 (발송 완료)";
+      }
+    }
+
+    async function selectBatch40Emails() {
+      const eligibleItems = getScopedItems("all");
+      const unsentItems = eligibleItems.filter((i) => !emailedSet.has(String(i.email || "").trim().toLowerCase()));
+      if (unsentItems.length === 0) {
+        showAdminToast("남은 미발송 이메일이 없습니다! 다시 선택하려면 [↺ 발송 완료 기록 초기화]를 눌러주세요.", true);
+        return;
+      }
+      const targets = unsentItems.slice(0, 40);
+      selectedEmails.clear();
+      targets.forEach((item) => {
+        const email = String(item.email || "").trim().toLowerCase();
+        if (email) selectedEmails.add(email);
+      });
+      if (adminStatusFilter === "error") {
+        adminStatusFilter = "all";
+      }
+      renderEmailList();
+      const text = targets.map((i) => i.email).join(", ");
+      const previewBox = document.getElementById("copyPreviewBox");
+      if (previewBox) previewBox.value = text;
+      const remainAfter = Math.max(0, unsentItems.length - targets.length);
+      try {
+        await navigator.clipboard.writeText(text);
+        showAdminToast(`${targets.length}명 선택 + 클립보드 복사 완료! Gmail 숨은참조(BCC) 발송 후 [✓ 처리]를 눌러주세요. (이번 회차 후 잔여 ${remainAfter}명)`);
+      } catch {
+        if (previewBox) previewBox.select();
+        showAdminToast(`${targets.length}명 선택 완료 (위 입력창을 복사해 사용하세요 · 잔여 ${remainAfter}명)`, true);
+      }
+    }
+
+    function markSelectedEmailed() {
+      const targets = getScopedItems("selected").map((i) => String(i.email || "").trim().toLowerCase()).filter(Boolean);
+      if (targets.length === 0) {
+        showAdminToast("먼저 [☑ 이메일 대상 선택] 또는 체크박스로 발송 완료 처리할 대상을 선택해 주세요.", true);
+        return;
+      }
+      targets.forEach((email) => emailedSet.add(email));
+      saveEmailedSet(emailedSet);
+      selectedEmails.clear();
+      renderEmailList();
+      const remaining = getScopedItems("all").filter((i) => !emailedSet.has(String(i.email || "").trim().toLowerCase())).length;
+      showAdminToast(`${targets.length}명을 '발송 완료 처리' 했습니다. 남은 미발송 대상: ${remaining}명`);
+    }
+
+    function resetEmailedHistory() {
+      if (emailedSet.size === 0) {
+        showAdminToast("초기화할 발송 완료 기록이 없습니다.", true);
+        return;
+      }
+      if (!confirm(`저장된 발송 완료 기록 ${emailedSet.size}건을 초기화하고 처음부터 다시 선택할까요?`)) return;
+      emailedSet.clear();
+      saveEmailedSet(emailedSet);
+      selectedEmails.clear();
+      renderEmailList();
+      showAdminToast("발송 완료 기록을 초기화했습니다. 다시 40명씩 선택해 발송할 수 있습니다.");
     }
 
     function setAdminStatusFilter(nextFilter) {
@@ -1068,12 +1174,14 @@
         const isErr = st === "error";
         const normalized = String(item.email || "").toLowerCase();
         const isChecked = selectedEmails.has(normalized);
-        const rowClass = isErr ? "error-email" : (isReg ? "registered" : "");
+        const isEmailed = emailedSet.has(normalized);
+        const rowClass = isErr ? "error-email" : ((isReg || isEmailed) ? "registered" : "");
         const statusBtnClass = isErr ? "btn-sm inline amber" : (isReg ? "btn-sm inline" : "btn-sm inline green");
         const statusLabel = isErr ? "오류이메일" : (isReg ? "등록됨" : "신규");
         const nextRowStatus = isErr || isReg ? "pending" : "registered";
-        const subStatusText = isErr ? "⚠ 오류 이메일 (복사·CSV 제외)" : (isReg ? "✅ 콘솔 등록 완료" : "🆕 미등록 (초대 대기)");
-        const addrColor = isErr ? "#FCA5A5" : (isReg ? "#94A3B8" : "#F8FAFC");
+        const baseStatusText = isErr ? "⚠ 오류 이메일 (복사·CSV 제외)" : (isReg ? "✅ 콘솔 등록 완료" : "🆕 미등록 (초대 대기)");
+        const subStatusText = isEmailed ? `${baseStatusText} · 📨 발송완료` : baseStatusText;
+        const addrColor = isErr ? "#FCA5A5" : ((isReg || isEmailed) ? "#94A3B8" : "#F8FAFC");
         return `
           <div class="email-row ${rowClass} ${isChecked ? "selected" : ""}">
             <label class="reg-check-wrap" title="체크박스로 선택 후 상단 [선택 등록 처리] / [선택 오류 처리] 등을 실행할 수 있습니다">
@@ -1081,7 +1189,7 @@
                 onchange="toggleSelectEmail('${escapeAttr(item.email)}', this.checked)">
             </label>
             <div class="email-meta">
-              <div class="email-addr" style="color:${addrColor}; ${isReg || isErr ? "text-decoration:line-through;" : ""}">${escapeHtml(item.email)}</div>
+              <div class="email-addr" style="color:${addrColor}; ${isReg || isErr || isEmailed ? "text-decoration:line-through;" : ""}">${escapeHtml(item.email)}</div>
               <div class="email-sub">${escapeHtml(dt)} · ${subStatusText}</div>
             </div>
             <div class="row-actions">
