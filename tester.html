@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Google Play 정식 출시 안내 - 스마트 주차 위치 알림</title>
+  <meta name="description" content="스마트 주차 위치 알림이 Google Play 스토어에 정식 출시되었습니다. 별도 테스터 신청 없이 바로 설치할 수 있습니다.">
+  <meta property="og:title" content="스마트 주차 위치 알림 - Google Play 정식 출시">
+  <meta property="og:description" content="별도 비공개 테스트 신청 없이 지금 Google Play 스토어에서 바로 설치해 보세요.">
+  <meta property="og:image" content="app-icon.png">
+  <link rel="icon" type="image/png" href="app-icon.png">
+  <style>
+    :root {
+      --bg: #090D16;
+      --card-bg: rgba(22, 30, 49, 0.88);
+      --card-border: rgba(56, 189, 248, 0.24);
+      --accent: #38BDF8;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --badge-bg: rgba(56, 189, 248, 0.14);
+      --input-bg: rgba(15, 23, 42, 0.9);
+      --input-border: rgba(148, 163, 184, 0.28);
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(16, 185, 129, 0.4);
+      --success-text: #6EE7B7;
+      --error-bg: rgba(239, 68, 68, 0.14);
+      --error-border: rgba(239, 68, 68, 0.4);
+      --error-text: #FCA5A5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 48px;
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.13) 0%, transparent 45%),
+        radial-gradient(circle at 80% 100%, rgba(16, 185, 129, 0.08) 0%, transparent 45%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+    }
+
+    .hero-head {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .app-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--badge-bg);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      background: #10B981;
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #CBD5E1;
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--input-border);
+      background: var(--input-bg);
+      color: #FFF;
+      font-size: 15.5px;
+      outline: none;
+      transition: border-color 0.18s;
+    }
+
+    .input-box:focus {
+      border-color: var(--accent);
+    }
+
+    .input-box::placeholder {
+      color: #64748B;
+    }
+
+    .gmail-input-wrap {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      border-radius: 14px;
+      border: 1.5px solid var(--input-border);
+      background: var(--input-bg);
+      overflow: hidden;
+      transition: border-color 0.18s;
+    }
+
+    .gmail-input-wrap:focus-within {
+      border-color: var(--accent);
+    }
+
+    .gmail-local-input {
+      flex: 1;
+      min-width: 0;
+      padding: 15px 10px 15px 16px;
+      border: none;
+      background: transparent;
+      color: #FFF;
+      font-size: 15.5px;
+      outline: none;
+    }
+
+    .gmail-local-input::placeholder {
+      color: #64748B;
+    }
+
+    .gmail-domain-fixed {
+      flex-shrink: 0;
+      padding: 15px 16px 15px 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #38BDF8;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 1px solid rgba(148, 163, 184, 0.18);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .gmail-preview-hint {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #E0F2FE;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-top: 2px;
+    }
+
+    .gmail-preview-hint strong {
+      color: #7DD3FC;
+      font-weight: 800;
+    }
+
+    .gmail-preview-hint.warn {
+      color: #FDE68A;
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .self-check-box {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.22);
+    }
+
+    .self-check-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #E2E8F0;
+      margin-bottom: 8px;
+    }
+
+    .self-check-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .btn-check {
+      flex-shrink: 0;
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(2, 132, 199, 0.2);
+      color: #7DD3FC;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-check:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0284C7, #2563EB);
+      color: #FFF;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.32);
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .launch-cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-playstore {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 16px 14px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #FFF;
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 12px 26px rgba(16, 185, 129, 0.34);
+      transition: transform 0.12s, opacity 0.15s;
+    }
+
+    .btn-playstore:active {
+      transform: scale(0.99);
+    }
+
+    .btn-copy-link {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(2, 132, 199, 0.16);
+      color: #BAE6FD;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-copy-link:hover {
+      background: rgba(2, 132, 199, 0.25);
+    }
+
+    .launch-highlight-box {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: 13px;
+      background: rgba(16, 185, 129, 0.11);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      font-size: 12.5px;
+      color: #D1FAE5;
+      line-height: 1.58;
+    }
+
+    .launch-highlight-box strong {
+      color: #6EE7B7;
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    .status-banner.success {
+      display: block;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .status-banner.error {
+      display: block;
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .privacy-note {
+      margin-top: 16px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .footer-links {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+      font-size: 12px;
+      color: #64748B;
+    }
+
+    .link-muted {
+      color: #94A3B8;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 12px;
+    }
+
+    /* Admin panel */
+    .admin-card {
+      display: none;
+    }
+
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .stat-pill {
+      padding: 9px 6px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      text-align: center;
+      cursor: pointer;
+      color: inherit;
+      font-family: inherit;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .stat-pill:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(30, 41, 59, 0.9);
+    }
+
+    .stat-pill.active {
+      background: rgba(2, 132, 199, 0.22);
+      border-color: rgba(56, 189, 248, 0.78);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
+    .stat-pill.active.pending {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.8);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35);
+    }
+
+    .stat-pill.active.registered {
+      background: rgba(148, 163, 184, 0.2);
+      border-color: rgba(148, 163, 184, 0.78);
+      box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.3);
+    }
+
+    .stat-pill.active.error {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(251, 191, 36, 0.82);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35);
+    }
+
+    .stat-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: #38BDF8;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #94A3B8;
+      margin-top: 2px;
+    }
+
+    .admin-toolbar-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .toolbar-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94A3B8;
+      letter-spacing: -0.01em;
+    }
+
+    .toolbar-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .toolbar-row.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .btn-sm {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.9);
+      color: #E2E8F0;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+
+    .btn-sm.inline {
+      padding: 6px 9px;
+      font-size: 11.5px;
+    }
+
+    .btn-sm.blue {
+      background: rgba(2, 132, 199, 0.22);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #7DD3FC;
+    }
+
+    .btn-sm.green {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6EE7B7;
+    }
+
+    .btn-sm.amber {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #FCD34D;
+    }
+
+    .btn-sm.danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #FCA5A5;
+    }
+
+    .preview-box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: #E2E8F0;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    .email-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .email-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .email-row.registered {
+      background: rgba(15, 23, 42, 0.48);
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+
+    .email-row.error-email {
+      background: rgba(127, 29, 29, 0.22);
+      border-color: rgba(248, 113, 113, 0.38);
+    }
+
+    .email-row.selected {
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .reg-check-wrap {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 4px 2px;
+      user-select: none;
+    }
+
+    .reg-checkbox {
+      width: 20px;
+      height: 20px;
+      accent-color: #38BDF8;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .email-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .email-addr {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #F8FAFC;
+      word-break: break-all;
+    }
+
+    .email-sub {
+      font-size: 11px;
+      color: #94A3B8;
+      margin-top: 2px;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .guide-block {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .guide-section {
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .guide-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #F8FAFC;
+      margin-bottom: 9px;
+    }
+
+    .guide-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      color: #CBD5E1;
+      line-height: 1.55;
+    }
+
+    .guide-list li strong {
+      color: #38BDF8;
+      font-weight: 700;
+    }
+
+    .guide-sub {
+      font-size: 12px;
+      color: #94A3B8;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- 1. Official Google Play Launch Notice Card -->
+    <div class="card">
+      <div class="hero-head" style="margin-bottom: 18px;">
+        <img src="app-icon.png" alt="스마트 주차 위치 알림 아이콘" class="app-icon">
+        <div class="badge-pill" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.45); color: #6EE7B7;">
+          <span class="badge-dot"></span>
+          <span>Google Play 정식 출시 완료</span>
+        </div>
+        <h1>스마트 주차 위치 알림<br>정식 출시되었습니다!</h1>
+        <p class="subtitle">
+          비공개 테스트가 성공적으로 마무리되어<br>
+          이제 <strong>별도 신청이나 승인 대기 없이</strong> 누구나 바로 설치할 수 있습니다.
+        </p>
+      </div>
+
+      <div class="launch-cta-stack">
+        <a href="https://play.google.com/store/apps/details?id=com.parkingwhere.app" target="_blank" rel="noopener"
+          class="btn-playstore">
+          <span>📲 Google Play 스토어에서 바로 설치하기</span>
+        </a>
+        <button type="button" class="btn-copy-link" onclick="copyPlayStoreUrl()">
+          🔗 스토어 설치 링크 복사하기
+        </button>
+      </div>
+
+      <div id="copyStoreToast" class="status-banner"></div>
+
+      <div class="launch-highlight-box">
+        🎉 <strong>기존 비공개 테스터 안내</strong><br>
+        • 이전에 이메일을 남겨 주셨던 분들도 별도 초대 링크 대기 없이 위 <strong>[바로 설치하기]</strong>를 누르시면 정식 버전으로 바로 설치·업데이트됩니다.<br>
+        • 정식 출시에 따라 신규 테스터 이메일 신청은 마감되었습니다.
+      </div>
+
+      <div class="privacy-note">
+        🔒 <strong>개인정보 보호 및 안내</strong><br>
+        • 기존 테스트 신청 시 남겨주셨던 Gmail 주소는 정식 출시 안내 발송 외 다른 용도로 사용되지 않으며 순차적으로 일괄 파기됩니다.
+      </div>
+    </div>
+
+    <!-- 1b. App Guide & Onboarding Notice Card -->
+    <div class="card">
+      <div class="guide-block">
+        <div class="guide-section">
+          <div class="guide-title">📌 이런 점이 편해요</div>
+          <ul class="guide-list">
+            <li>• <strong>자동 기록:</strong> 입차 알림 또는 차량 블루투스 연결이 끊어지면 알아서 켜지고, 공동현관 출입문 앞을 지나면 주차 층수·출입문(주출입구/안쪽문)·이동 걸음
+              수가 자동 저장됩니다.</li>
+            <li>• <strong>한눈에 확인:</strong> 바탕화면 위젯이나 앱 첫 화면에서 바로 내 차 위치를 확인할 수 있고, 돌아갈 때 도착한 문 기준 방향·거리 힌트와 사진 메모도
+              지원합니다.</li>
+            <li>• <strong>생활 편의:</strong> 오늘 날씨·만보기 적립·인근 최저가 주유소·내 차 빼기 퍼즐 게임·차량 소모품 최저가 정보도 함께 볼 수 있어요. <span
+                class="guide-sub">(안드로이드 전용)</span></li>
+          </ul>
+        </div>
+
+        <div class="guide-section">
+          <div class="guide-title">📲 정식 버전 설치 · 업데이트 방법</div>
+          <ul class="guide-list">
+            <li>1. 상단 <strong>[Google Play 스토어에서 바로 설치하기]</strong> 버튼을 눌러 스토어 앱을 엽니다.</li>
+            <li>2. 신규 설치자는 <strong>[설치]</strong>, 기존 비공개 테스터는 <strong>[업데이트]</strong>를 누르면 최신 정식 버전이 적용됩니다.</li>
+            <li>3. 출시 기념으로 유료/광고 잠금 없이 전 기능을 무료로 이용하실 수 있습니다.</li>
+          </ul>
+        </div>
+
+        <div class="guide-section">
+          <div class="guide-title">🚀 설치 후 초간단 사용법 (최초 1회 설정)</div>
+          <ul class="guide-list">
+            <li>1. 앱 실행 후 안내에 따라 <strong>위치·블루투스·알림 접근 등 권한 허용</strong></li>
+            <li>2. <strong>거주 아파트 단지 · 내 동 · 차량 번호 4자리(또는 차량 블루투스)</strong> 선택</li>
+            <li>3. 이후부터는 시동 끄고 출입문으로 걸어 나오시면 자동 기록됩니다! <span class="guide-sub">(신호 미등록 동/타 단지는 문 앞에서 3번만 수동 기록하면 다음부터 자동
+                학습됩니다)</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Admin-Only Play Console Export & Management Card -->
+    <div class="card admin-card" id="adminCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 style="font-size:17px; font-weight:800;">🔑 운영자 테스터 목록 · Play Console 내보내기</h2>
+        <button type="button" class="link-muted" onclick="closeAdminPanel()">닫기</button>
+      </div>
+
+      <div id="adminLoginBox">
+        <div class="field-group">
+          <label class="field-label" for="adminKeyInput">운영자 비밀번호 입력</label>
+          <input type="password" id="adminKeyInput" class="input-box" placeholder="운영자 비밀번호">
+        </div>
+        <button type="button" class="btn-primary" onclick="loadTesterList()">목록 불러오기</button>
+        <div id="adminError" class="status-banner"></div>
+      </div>
+
+      <div id="adminListBox" style="display:none;">
+        <div class="admin-stats">
+          <button type="button" class="stat-pill active" id="filterAllBtn" onclick="setAdminStatusFilter('all')">
+            <div class="stat-num" id="totalCount">0</div>
+            <div class="stat-label">전체 신청</div>
+          </button>
+          <button type="button" class="stat-pill" id="filterPendingBtn" onclick="setAdminStatusFilter('pending')">
+            <div class="stat-num" id="pendingCount" style="color:#6EE7B7;">0</div>
+            <div class="stat-label">신규(대기)</div>
+          </button>
+          <button type="button" class="stat-pill" id="filterRegisteredBtn" onclick="setAdminStatusFilter('registered')">
+            <div class="stat-num" id="doneCount" style="color:#94A3B8;">0</div>
+            <div class="stat-label">등록 완료</div>
+          </button>
+          <button type="button" class="stat-pill" id="filterErrorBtn" onclick="setAdminStatusFilter('error')">
+            <div class="stat-num" id="errorCount" style="color:#FBBF24;">0</div>
+            <div class="stat-label">오류 이메일</div>
+          </button>
+        </div>
+
+        <div class="admin-toolbar-groups">
+          <div class="toolbar-group">
+            <div class="toolbar-group-label">📋 이메일 복사 (쉼표 구분)</div>
+            <div class="toolbar-row">
+              <button type="button" class="btn-sm green" onclick="copyEmails('pending', 'comma')">신규만 복사</button>
+              <button type="button" class="btn-sm blue" onclick="copyEmails('selected', 'comma')">선택만 복사</button>
+              <button type="button" class="btn-sm blue" onclick="copyEmails('all', 'comma')">전체 복사</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <div class="toolbar-group-label">📥 CSV 파일 저장 (Play Console 업로드용)</div>
+            <div class="toolbar-row">
+              <button type="button" class="btn-sm green" onclick="downloadCsv('pending')">신규만 CSV</button>
+              <button type="button" class="btn-sm blue" onclick="downloadCsv('selected')">선택만 CSV</button>
+              <button type="button" class="btn-sm blue" onclick="downloadCsv('all')">전체 CSV</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <div class="toolbar-group-label">☑ 선택 · 등록 상태 변경</div>
+            <div class="toolbar-row">
+              <button type="button" id="toggleSelectAllBtn" class="btn-sm" onclick="toggleSelectAll()">☑ 전체 선택</button>
+              <button type="button" id="markSelectedBtn" class="btn-sm green"
+                onclick="markSelectedStatus('registered')">✓ 선택 등록 처리</button>
+              <button type="button" id="unmarkSelectedBtn" class="btn-sm" onclick="markSelectedStatus('pending')">↩ 선택
+                미등록</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <div class="toolbar-group-label">⚙ 목록 · 오류 · 삭제 관리</div>
+            <div class="toolbar-row">
+              <button type="button" class="btn-sm" onclick="loadTesterList()">🔄 새로고침</button>
+              <button type="button" id="errorSelectedBtn" class="btn-sm amber" onclick="markSelectedStatus('error')">⚠
+                선택 오류</button>
+              <button type="button" id="deleteSelectedBtn" class="btn-sm danger" onclick="deleteSelectedTesters()">🗑 선택
+                삭제</button>
+            </div>
+          </div>
+        </div>
+
+        <textarea id="copyPreviewBox" class="preview-box" rows="3" readonly
+          placeholder="여기에 Play Console 붙여넣기용 이메일 목록이 표시됩니다." onclick="this.select()"></textarea>
+
+        <div id="adminCopyToast" class="status-banner" style="margin-top:0; margin-bottom:10px;"></div>
+        <div id="emailList" class="email-list"></div>
+
+        <div class="privacy-note" style="margin-top:12px;">
+          💡 <strong>Play Console 초간편 등록 팁</strong><br>
+          • <strong>[전체 CSV]</strong>(또는 <strong>[신규만 CSV]</strong>)로 내려받아 Play Console → 비공개 테스트 → 테스터 → <em>[CSV 파일
+            업로드]</em>를 누르면 한 번에 등록됩니다.<br>
+          • 체크박스로 인원을 고른 뒤(또는 <strong>[☑ 전체 선택]</strong>) <strong>[✓ 선택 등록 처리]</strong>를 눌러두면 다음 날
+          <strong>신규(미등록)</strong> 인원만 따로 골라내어 작업할 수 있습니다. (개별 행 오른쪽 버튼으로 등록 상태 변경도 가능)
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <div>
+        <button type="button" class="link-muted" onclick="openAdminPanel()">🔒 운영자 신청 목록 확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WORKER_BASE = "https://smart-parking-edge.jeongsomi71.workers.dev";
+    const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.parkingwhere.app";
+    const ADMIN_SESSION_KEY = "sp_tester_admin_key";
+    let cachedItems = [];
+    let adminStatusFilter = "all";
+    const selectedEmails = new Set();
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const savedKey = sessionStorage.getItem(ADMIN_SESSION_KEY);
+      if (params.get("admin") === "1" || savedKey) {
+        openAdminPanel();
+        if (savedKey) {
+          document.getElementById("adminKeyInput").value = savedKey;
+          loadTesterList();
+        }
+      }
+    });
+
+    async function copyPlayStoreUrl() {
+      const toast = document.getElementById("copyStoreToast");
+      try {
+        await navigator.clipboard.writeText(PLAY_STORE_URL);
+        if (toast) {
+          toast.className = "status-banner success";
+          toast.textContent = "✅ Google Play 스토어 설치 링크를 복사했습니다!";
+        }
+      } catch {
+        if (toast) {
+          toast.className = "status-banner error";
+          toast.textContent = "자동 복사에 실패했습니다. 상단 [바로 설치하기] 버튼을 이용해 주세요.";
+        }
+      }
+    }
+
+    function openAdminPanel() {
+      document.getElementById("adminCard").style.display = "block";
+    }
+
+    function closeAdminPanel() {
+      document.getElementById("adminCard").style.display = "none";
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    }
+
+    async function loadTesterList() {
+      const key = (document.getElementById("adminKeyInput").value || "").trim();
+      const errBox = document.getElementById("adminError");
+      errBox.className = "status-banner";
+      if (!key) {
+        errBox.className = "status-banner error";
+        errBox.textContent = "운영자 비밀번호를 입력해 주세요.";
+        return;
+      }
+      try {
+        const res = await fetch(`${WORKER_BASE}/api/tester/list`, {
+          method: "GET",
+          headers: { "X-Admin-Key": key }
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          sessionStorage.removeItem(ADMIN_SESSION_KEY);
+          errBox.className = "status-banner error";
+          errBox.textContent = "비밀번호가 올바르지 않습니다.";
+          document.getElementById("adminLoginBox").style.display = "block";
+          document.getElementById("adminListBox").style.display = "none";
+          return;
+        }
+        sessionStorage.setItem(ADMIN_SESSION_KEY, key);
+        cachedItems = Array.isArray(data.items) ? data.items : [];
+        document.getElementById("adminLoginBox").style.display = "none";
+        document.getElementById("adminListBox").style.display = "block";
+        renderEmailList();
+      } catch {
+        errBox.className = "status-banner error";
+        errBox.textContent = "목록 조회 중 네트워크 오류가 발생했습니다.";
+      }
+    }
+
+    function syncSelectionSet() {
+      const validSet = new Set(cachedItems.map((i) => String(i.email || "").toLowerCase()));
+      for (const email of Array.from(selectedEmails)) {
+        if (!validSet.has(email)) selectedEmails.delete(email);
+      }
+    }
+
+    function updateSelectionControls(visibleItems = getVisibleItems()) {
+      const visibleCount = visibleItems.length;
+      const visibleSelectedCount = visibleItems.filter((i) =>
+        selectedEmails.has(String(i.email || "").toLowerCase())
+      ).length;
+      const selectedCount = selectedEmails.size;
+      const toggleBtn = document.getElementById("toggleSelectAllBtn");
+      const markBtn = document.getElementById("markSelectedBtn");
+      const unmarkBtn = document.getElementById("unmarkSelectedBtn");
+      const errBtn = document.getElementById("errorSelectedBtn");
+      const delBtn = document.getElementById("deleteSelectedBtn");
+      if (toggleBtn) {
+        const allSelected = visibleCount > 0 && visibleSelectedCount === visibleCount;
+        toggleBtn.textContent = allSelected ? "☐ 선택 해제" : "☑ 전체 선택";
+        toggleBtn.className = allSelected ? "btn-sm blue" : "btn-sm";
+      }
+      if (markBtn) {
+        markBtn.textContent = selectedCount > 0 ? `✓ 선택 등록 (${selectedCount})` : "✓ 선택 등록 처리";
+      }
+      if (unmarkBtn) {
+        unmarkBtn.textContent = selectedCount > 0 ? `↩ 선택 미등록 (${selectedCount})` : "↩ 선택 미등록";
+      }
+      if (errBtn) {
+        errBtn.textContent = selectedCount > 0 ? `⚠ 선택 오류 (${selectedCount})` : "⚠ 선택 오류";
+      }
+      if (delBtn) {
+        delBtn.textContent = selectedCount > 0 ? `🗑 선택 삭제 (${selectedCount})` : "🗑 선택 삭제";
+      }
+    }
+
+    function setAdminStatusFilter(nextFilter) {
+      adminStatusFilter = nextFilter || "all";
+      renderEmailList();
+    }
+
+    function updateFilterButtons() {
+      const btns = {
+        all: { el: document.getElementById("filterAllBtn"), cls: "stat-pill" },
+        pending: { el: document.getElementById("filterPendingBtn"), cls: "stat-pill pending" },
+        registered: { el: document.getElementById("filterRegisteredBtn"), cls: "stat-pill registered" },
+        error: { el: document.getElementById("filterErrorBtn"), cls: "stat-pill error" }
+      };
+      Object.entries(btns).forEach(([key, cfg]) => {
+        if (!cfg.el) return;
+        cfg.el.className = adminStatusFilter === key ? `${cfg.cls} active` : cfg.cls;
+      });
+    }
+
+    function getVisibleItems() {
+      if (adminStatusFilter === "all") return cachedItems;
+      return cachedItems.filter((i) => resolveTesterStatus(i) === adminStatusFilter);
+    }
+
+    function toggleSelectEmail(email, checked) {
+      const normalized = String(email || "").trim().toLowerCase();
+      if (!normalized) return;
+      if (checked) {
+        selectedEmails.add(normalized);
+      } else {
+        selectedEmails.delete(normalized);
+      }
+      renderEmailList();
+    }
+
+    function toggleSelectAll() {
+      const targetItems = getVisibleItems();
+      if (targetItems.length === 0) {
+        showAdminToast("선택할 이메일이 없습니다.", true);
+        return;
+      }
+      const allVisibleSelected = targetItems.every((item) =>
+        selectedEmails.has(String(item.email || "").trim().toLowerCase())
+      );
+      if (allVisibleSelected) {
+        for (const item of targetItems) {
+          const email = String(item.email || "").trim().toLowerCase();
+          if (email) selectedEmails.delete(email);
+        }
+      } else {
+        for (const item of targetItems) {
+          const email = String(item.email || "").trim().toLowerCase();
+          if (email) selectedEmails.add(email);
+        }
+      }
+      renderEmailList();
+    }
+
+    function resolveTesterStatus(item) {
+      if (item?.status === "error" || item?.errorEmail) return "error";
+      if (item?.status === "registered" || item?.registered) return "registered";
+      return "pending";
+    }
+
+    function getScopedItems(scope) {
+      if (scope === "pending") return cachedItems.filter((i) => resolveTesterStatus(i) === "pending");
+      if (scope === "selected") {
+        return cachedItems.filter((i) => selectedEmails.has(String(i.email || "").toLowerCase()));
+      }
+      if (scope === "all") return cachedItems.filter((i) => resolveTesterStatus(i) !== "error");
+      return cachedItems;
+    }
+
+    function renderEmailList() {
+      syncSelectionSet();
+      updateFilterButtons();
+      const pendingItems = cachedItems.filter((i) => resolveTesterStatus(i) === "pending");
+      const doneItems = cachedItems.filter((i) => resolveTesterStatus(i) === "registered");
+      const errorItems = cachedItems.filter((i) => resolveTesterStatus(i) === "error");
+      const visibleItems = getVisibleItems();
+      const selectedItems = getScopedItems("selected");
+
+      document.getElementById("totalCount").textContent = `${cachedItems.length}`;
+      document.getElementById("pendingCount").textContent = `${pendingItems.length}`;
+      document.getElementById("doneCount").textContent = `${doneItems.length}`;
+      document.getElementById("errorCount").textContent = `${errorItems.length}`;
+
+      const previewSource = selectedItems.length > 0
+        ? selectedItems
+        : (pendingItems.length > 0 ? pendingItems : getScopedItems("all"));
+      document.getElementById("copyPreviewBox").value = previewSource.map((i) => i.email).join(", ");
+      updateSelectionControls(visibleItems);
+
+      const listEl = document.getElementById("emailList");
+      if (cachedItems.length === 0) {
+        listEl.innerHTML = `<div style="font-size:13px; color:#64748B; text-align:center; padding:18px 0;">아직 신청된 이메일이 없습니다.</div>`;
+        return;
+      }
+      if (visibleItems.length === 0) {
+        const filterNames = { pending: "신규(대기)", registered: "등록 완료", error: "오류 이메일" };
+        const label = filterNames[adminStatusFilter] || "해당 상태";
+        listEl.innerHTML = `<div style="font-size:13px; color:#64748B; text-align:center; padding:18px 0;">${label} 이메일이 없습니다.</div>`;
+        return;
+      }
+      listEl.innerHTML = visibleItems.map((item) => {
+        const dt = item.createdAtMs ? new Date(item.createdAtMs).toLocaleString("ko-KR") : "";
+        const st = resolveTesterStatus(item);
+        const isReg = st === "registered";
+        const isErr = st === "error";
+        const normalized = String(item.email || "").toLowerCase();
+        const isChecked = selectedEmails.has(normalized);
+        const rowClass = isErr ? "error-email" : (isReg ? "registered" : "");
+        const statusBtnClass = isErr ? "btn-sm inline amber" : (isReg ? "btn-sm inline" : "btn-sm inline green");
+        const statusLabel = isErr ? "오류이메일" : (isReg ? "등록됨" : "신규");
+        const nextRowStatus = isErr || isReg ? "pending" : "registered";
+        const subStatusText = isErr ? "⚠ 오류 이메일 (복사·CSV 제외)" : (isReg ? "✅ 콘솔 등록 완료" : "🆕 미등록 (초대 대기)");
+        const addrColor = isErr ? "#FCA5A5" : (isReg ? "#94A3B8" : "#F8FAFC");
+        return `
+          <div class="email-row ${rowClass} ${isChecked ? "selected" : ""}">
+            <label class="reg-check-wrap" title="체크박스로 선택 후 상단 [선택 등록 처리] / [선택 오류 처리] 등을 실행할 수 있습니다">
+              <input type="checkbox" class="reg-checkbox" ${isChecked ? "checked" : ""}
+                onchange="toggleSelectEmail('${escapeAttr(item.email)}', this.checked)">
+            </label>
+            <div class="email-meta">
+              <div class="email-addr" style="color:${addrColor}; ${isReg || isErr ? "text-decoration:line-through;" : ""}">${escapeHtml(item.email)}</div>
+              <div class="email-sub">${escapeHtml(dt)} · ${subStatusText}</div>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="${statusBtnClass}" onclick="toggleStatus('${escapeAttr(item.email)}', '${nextRowStatus}')">${statusLabel}</button>
+              <button type="button" class="btn-sm inline danger" onclick="deleteOneTester('${escapeAttr(item.email)}')">삭제</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function showAdminToast(msg, isError = false) {
+      const toast = document.getElementById("adminCopyToast");
+      toast.className = isError ? "status-banner error" : "status-banner success";
+      toast.textContent = msg;
+    }
+
+    function emptyScopeMessage(scope, actionName) {
+      if (scope === "selected") return `${actionName}할 이메일을 먼저 체크박스로 선택해 주세요.`;
+      if (scope === "pending") return `신규(미등록) 이메일이 없습니다.`;
+      return `${actionName}할 이메일이 없습니다.`;
+    }
+
+    async function copyEmails(scope, mode) {
+      const target = getScopedItems(scope);
+      if (target.length === 0) {
+        showAdminToast(emptyScopeMessage(scope, "복사"), true);
+        return;
+      }
+      const emails = target.map((i) => i.email);
+      const text = mode === "comma" ? emails.join(", ") : emails.join("\n");
+      document.getElementById("copyPreviewBox").value = text;
+      try {
+        await navigator.clipboard.writeText(text);
+        showAdminToast(`${emails.length}개 이메일을 복사했습니다. Play Console 테스터 입력란에 붙여넣으세요.`);
+      } catch {
+        const box = document.getElementById("copyPreviewBox");
+        box.select();
+        showAdminToast("위 입력칸이 자동 선택되었습니다. 길게 눌러 복사하세요.", true);
+      }
+    }
+
+    function downloadCsv(scope) {
+      const target = getScopedItems(scope);
+      if (target.length === 0) {
+        showAdminToast(emptyScopeMessage(scope, "저장"), true);
+        return;
+      }
+      const csvContent = target.map((i) => i.email).join("\n") + "\n";
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const today = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      const suffix = scope === "pending" ? "new" : (scope === "selected" ? "selected" : "all");
+      a.download = `parking_testers_${suffix}_${today}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showAdminToast(`${target.length}개 이메일 CSV 파일을 다운로드했습니다. Play Console [CSV 파일 업로드]에 바로 올리세요.`);
+    }
+
+    async function applyTesterStatus(targets, nextStatus) {
+      const key = sessionStorage.getItem(ADMIN_SESSION_KEY) || "";
+      const labelMap = {
+        registered: "등록 완료",
+        pending: "미등록",
+        error: "오류 이메일"
+      };
+      const statusLabel = labelMap[nextStatus] || "미등록";
+      const res = await fetch(`${WORKER_BASE}/api/tester/mark`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Admin-Key": key },
+        body: JSON.stringify({ emails: targets, status: nextStatus, registered: nextStatus === "registered" })
+      });
+      const data = await res.json();
+      return { ok: res.ok && data.success, data, statusLabel };
+    }
+
+    async function toggleStatus(email, nextStatus) {
+      try {
+        const { ok, data, statusLabel } = await applyTesterStatus([email], nextStatus);
+        if (ok) {
+          cachedItems = Array.isArray(data.items) ? data.items : [];
+          renderEmailList();
+          showAdminToast(`${email} → ${statusLabel} 상태로 변경했습니다.`);
+        } else {
+          showAdminToast("상태 변경 저장에 실패했습니다. 다시 시도해 주세요.", true);
+        }
+      } catch {
+        showAdminToast("네트워크 오류로 상태를 변경하지 못했습니다.", true);
+      }
+    }
+
+    async function markSelectedStatus(nextStatus) {
+      const targets = getScopedItems("selected").map((i) => i.email);
+      const actionMap = {
+        registered: "등록 완료 처리",
+        pending: "미등록 처리",
+        error: "오류 이메일 처리"
+      };
+      const actionLabel = actionMap[nextStatus] || "상태 변경";
+      if (targets.length === 0) {
+        showAdminToast(`먼저 체크박스로 ${actionLabel}할 이메일을 선택해 주세요.`, true);
+        return;
+      }
+      try {
+        const { ok, data, statusLabel } = await applyTesterStatus(targets, nextStatus);
+        if (ok) {
+          cachedItems = Array.isArray(data.items) ? data.items : [];
+          selectedEmails.clear();
+          renderEmailList();
+          showAdminToast(`선택한 ${targets.length}명을 '${statusLabel}' 상태로 처리했습니다.`);
+        } else {
+          showAdminToast(`선택 ${actionLabel}에 실패했습니다. 다시 시도해 주세요.`, true);
+        }
+      } catch {
+        showAdminToast(`네트워크 오류로 선택 ${actionLabel}를 완료하지 못했습니다.`, true);
+      }
+    }
+
+    async function deleteSelectedTesters() {
+      const key = sessionStorage.getItem(ADMIN_SESSION_KEY) || "";
+      const targets = getScopedItems("selected").map((i) => i.email);
+      if (targets.length === 0) {
+        showAdminToast("먼저 체크박스로 삭제할 이메일을 선택해 주세요.", true);
+        return;
+      }
+      if (!confirm(`선택한 이메일 ${targets.length}건을 삭제할까요? 삭제 후 복구할 수 없습니다.`)) return;
+      try {
+        const res = await fetch(`${WORKER_BASE}/api/tester/delete`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Admin-Key": key },
+          body: JSON.stringify({ emails: targets })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          cachedItems = Array.isArray(data.items) ? data.items : [];
+          selectedEmails.clear();
+          renderEmailList();
+          showAdminToast(`선택한 ${targets.length}건을 삭제했습니다.`);
+        } else {
+          showAdminToast("선택 삭제에 실패했습니다.", true);
+        }
+      } catch {
+        showAdminToast("네트워크 오류로 선택 삭제를 완료하지 못했습니다.", true);
+      }
+    }
+
+    async function deleteOneTester(email) {
+      const key = sessionStorage.getItem(ADMIN_SESSION_KEY) || "";
+      if (!confirm(`${email} 항목을 목록에서 삭제할까요?`)) return;
+      const res = await fetch(`${WORKER_BASE}/api/tester/delete`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Admin-Key": key },
+        body: JSON.stringify({ email })
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        cachedItems = Array.isArray(data.items) ? data.items : [];
+        renderEmailList();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+  </script>
+</body>
+
+</html>
